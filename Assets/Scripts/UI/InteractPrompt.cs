@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace LastLamp
 {
     /// <summary>
-    /// Tells the player what Interact will do: hide, come back out, or open or close a door.
+    /// Tells the player what Interact will do: hide, come back out, use a bell rope or lever, or open or close a door.
     /// </summary>
     public class InteractPrompt : MonoBehaviour
     {
@@ -26,6 +26,11 @@ namespace LastLamp
             {
                 label.enabled = true;
                 label.text = hiding.IsHidden ? leaveText : hideText;
+            }
+            else if (doors != null && doors.UsableInReach != null)
+            {
+                label.enabled = true;
+                label.text = doors.UsableInReach.Prompt;
             }
             else if (doors != null && doors.DoorInReach != null)
             {

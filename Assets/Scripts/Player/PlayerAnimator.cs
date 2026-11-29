@@ -34,6 +34,22 @@ namespace LastLamp
         [Tooltip("How long the head takes to come up or go back down, in seconds, so standing up blends with no snap.")]
         [SerializeField] float lookAheadFade = 0.25f;
 
+        [Header("Pulling a rope")]
+        [Tooltip("How far from the rope he stands to pull it, in metres.")]
+        [SerializeField] float holdDistance = 0.45f;
+        [Tooltip("How long the arms take to come up to it, or drop away, in seconds.")]
+        [SerializeField] float holdFade = 0.15f;
+
+        // Where each hand goes, from the middle of the grip: the right above the left.
+        const float RightHandUp = 0.15f;
+        const float LeftHandUp = -0.1f;
+        const float HandOut = 0.06f;
+        const float LetGoSpeed = 0.3f;
+
+        PlayerDoors doors;
+        Transform held;
+        float holdLeft;
+        float holdWeight;
         Animator animator;
         PlayerController player;
         PlayerCombat combat;
@@ -47,23 +63,35 @@ namespace LastLamp
             player = GetComponentInParent<PlayerController>();
             combat = GetComponentInParent<PlayerCombat>();
             noise = GetComponentInParent<PlayerNoise>();
+            doors = GetComponentInParent<PlayerDoors>();
         }
 
         void OnEnable()
         {
             player.Jumped += OnJumped;
             combat.Punched += OnPunched;
+            doors.Used += OnUsed;
         }
 
         void OnDisable()
         {
             player.Jumped -= OnJumped;
             combat.Punched -= OnPunched;
+            doors.Used -= OnUsed;
         }
 
         void OnJumped() => animator.SetTrigger(Jump);
 
         void OnPunched() => animator.SetTrigger(Punch);
+
+        void OnUsed(Usable usable)
+        {
+            if (usable.HandHold == null) return;
+
+            held = usable.HandHold;
+            holdLeft = usable.HoldSeconds;
+            player.StepUpTo(held.position, holdDistance);
+        }
 
         void Update()
         {
@@ -76,6 +104,11 @@ namespace LastLamp
 
             float target = CrouchWalkAmount(player.IsCrouching, animator.GetFloat(Speed), player.CrouchSpeed);
             lookAhead = FadeTowards(lookAhead, target, lookAheadFade, Time.deltaTime);
+
+            // Walking, jumping or dodging lets go.
+            if (player.HorizontalSpeed > LetGoSpeed || player.AirTime > AirborneAfter || player.IsDodging) holdLeft = 0f;
+            holdLeft = Mathf.Max(0f, holdLeft - Time.deltaTime);
+            holdWeight = FadeTowards(holdWeight, held != null && holdLeft > 0f ? 1f : 0f, holdFade, Time.deltaTime);
         }
 
         void OnAnimatorIK(int layerIndex)
@@ -84,6 +117,7 @@ namespace LastLamp
 
             float drop = HipDrop(player.IsCrouching, animator.GetFloat(Speed), player.CrouchSpeed, crouchWalkDrop);
             LookAhead();
+            HoldRope();
             if (drop <= 0f) return;
 
             // Lower the body while the feet stay where the clip put them, so the knees bend instead of the feet sinking.
@@ -108,6 +142,19 @@ namespace LastLamp
             // The bones still hold last frame's final pose here, hip drop included, which is close enough for a point metres away.
             animator.SetLookAtPosition(head.position + forward * lookAheadDistance);
             animator.SetLookAtWeight(lookAhead, lookAheadBody, lookAheadHead, 0f, 0.5f);
+        }
+
+        // Both hands on the grip, going up and down with it.
+        void HoldRope()
+        {
+            float weight = held != null ? holdWeight : 0f;
+            animator.SetIKPositionWeight(AvatarIKGoal.LeftHand, weight);
+            animator.SetIKPositionWeight(AvatarIKGoal.RightHand, weight);
+            if (weight <= 0f) return;
+
+            Vector3 side = transform.right * HandOut;
+            animator.SetIKPosition(AvatarIKGoal.RightHand, held.position + side + Vector3.up * RightHandUp);
+            animator.SetIKPosition(AvatarIKGoal.LeftHand, held.position - side + Vector3.up * LeftHandUp);
         }
 
         void PinFoot(AvatarIKGoal foot)

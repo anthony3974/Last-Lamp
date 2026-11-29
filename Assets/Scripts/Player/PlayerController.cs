@@ -12,6 +12,8 @@ namespace LastLamp
     [RequireComponent(typeof(CharacterController))]
     public class PlayerController : MonoBehaviour
     {
+        const float StepSeconds = 0.15f;
+
         [Header("References")]
         [SerializeField] InputActionAsset actions;
         [SerializeField] Transform cameraTarget;
@@ -65,6 +67,8 @@ namespace LastLamp
         Vector3 horizontalVelocity;
         Vector3 dodgeDirection;
         float dodgeTimeLeft;
+        float stepTimeLeft;
+        Vector3 stepVelocity;
         float dodgeCooldownLeft;
         float verticalVelocity;
         float currentHeight;
@@ -175,6 +179,7 @@ namespace LastLamp
             horizontalVelocity = Vector3.zero;
             verticalVelocity = 0f;
             dodgeTimeLeft = 0f;
+            stepTimeLeft = 0f;
             airTime = 0f;
             PlaceAt(position);
             CinemachineCore.OnTargetObjectWarped(cameraTarget, jump);
@@ -254,7 +259,14 @@ namespace LastLamp
             UpdateDodge(wish);
 
             Vector3 flatVelocity = IsDodging ? dodgeDirection * dodgeSpeed : horizontalVelocity;
-            controller.Move((flatVelocity + Vector3.up * verticalVelocity) * Time.deltaTime);
+            Vector3 step = Vector3.zero;
+            if (stepTimeLeft > 0f)
+            {
+                float time = Mathf.Min(Time.deltaTime, stepTimeLeft);
+                step = stepVelocity * time;
+                stepTimeLeft -= time;
+            }
+            controller.Move((flatVelocity + Vector3.up * verticalVelocity) * Time.deltaTime + step);
             TrackLanding();
 
             if (IsDodging)
@@ -267,6 +279,21 @@ namespace LastLamp
                 var facing = Quaternion.LookRotation(wish);
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, facing, turnSpeed * Time.deltaTime);
             }
+        }
+
+        /// <summary>
+        /// Turns to face the point at once and steps quickly to this far from it along the ground, as to take hold of
+        /// something. It isn't walking, so it makes no footsteps and doesn't count as speed.
+        /// </summary>
+        public void StepUpTo(Vector3 point, float distance)
+        {
+            Vector3 toward = Vector3.ProjectOnPlane(point - transform.position, Vector3.up);
+            if (toward.sqrMagnitude < 0.0001f) return;
+
+            transform.rotation = Quaternion.LookRotation(toward);
+            horizontalVelocity = Vector3.zero;
+            stepTimeLeft = StepSeconds;
+            stepVelocity = (toward - toward.normalized * distance) / StepSeconds;
         }
 
         // Dodges toward the movement keys, or straight back when standing still.
