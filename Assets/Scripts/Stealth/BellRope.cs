@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace LastLamp
@@ -36,6 +37,9 @@ namespace LastLamp
 
         public bool IsRinging { get; private set; }
 
+        /// <summary>Raised as a pull starts the bell ringing.</summary>
+        public event Action Pulled;
+
         public override bool IsReady => !IsRinging;
         public override string Prompt => "E  Ring the bell";
         public override Transform HandHold => grip;
@@ -55,6 +59,7 @@ namespace LastLamp
             IsRinging = true;
             elapsed = 0f;
             tolls = 0;
+            Pulled?.Invoke();
         }
 
         /// <returns>

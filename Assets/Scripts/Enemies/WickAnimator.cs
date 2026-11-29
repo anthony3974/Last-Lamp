@@ -1,10 +1,18 @@
 using UnityEngine;
-using UnityEngine.AI;
 
 namespace LastLamp
 {
+    /// <summary>What moves a Wick's body: an <see cref="Enemy"/> or the <see cref="Giant"/>.</summary>
+    public interface IWickDriver
+    {
+        EnemyState State { get; }
+
+        /// <summary>The speed the Animator picks between idle, walk and run by.</summary>
+        float ClipSpeed { get; }
+    }
+
     /// <summary>
-    /// Feeds an enemy's movement and state to the Wick's Animator. The animation never moves the enemy: its NavMeshAgent does.
+    /// Feeds an enemy's movement and state to the Wick's Animator. The animation never moves the enemy: whatever drives it does.
     /// Also bends the Wick's spine forward and lowers its hips while it walks, because the walk clip is upright with nearly
     /// straight knees and the Wick is hunched. The idle and the run are hunched already.
     /// </summary>
@@ -36,8 +44,7 @@ namespace LastLamp
         [SerializeField] float walkDrop = 0.12f;
 
         Animator animator;
-        Enemy enemy;
-        NavMeshAgent agent;
+        IWickDriver driver;
         int lookLayer;
         float lookWeight;
         float hunchWeight;
@@ -45,15 +52,14 @@ namespace LastLamp
         void Awake()
         {
             animator = GetComponent<Animator>();
-            enemy = GetComponentInParent<Enemy>();
-            agent = GetComponentInParent<NavMeshAgent>();
+            driver = GetComponentInParent<IWickDriver>();
             lookLayer = animator.GetLayerIndex(LookAroundLayer);
         }
 
         void Update()
         {
-            EnemyState state = enemy.State;
-            animator.SetFloat(Speed, agent.velocity.magnitude, SpeedDamping, Time.deltaTime);
+            EnemyState state = driver.State;
+            animator.SetFloat(Speed, driver.ClipSpeed, SpeedDamping, Time.deltaTime);
             animator.SetBool(Attacking, state == EnemyState.Attack);
             animator.SetBool(Stunned, state == EnemyState.Stunned);
 
@@ -69,7 +75,7 @@ namespace LastLamp
 
         void OnAnimatorIK(int layerIndex)
         {
-            if (layerIndex == 0) LowerHips(walkDrop * HunchFor(animator.GetFloat(Speed)));
+            if (layerIndex == 0) LowerHips(walkDrop * transform.lossyScale.y * HunchFor(animator.GetFloat(Speed)));
         }
 
         /// <summary>
@@ -92,7 +98,8 @@ namespace LastLamp
             animator.SetIKPositionWeight(foot, 1f);
 
             Vector3 middle = (animator.bodyPosition + position) * 0.5f;
-            animator.SetIKHintPosition(knee, middle + transform.forward * KneeHintAhead + transform.right * side * KneeHintOut);
+            Vector3 hint = transform.forward * KneeHintAhead + transform.right * side * KneeHintOut;
+            animator.SetIKHintPosition(knee, middle + hint * transform.lossyScale.y);
             animator.SetIKHintPositionWeight(knee, 1f);
         }
 

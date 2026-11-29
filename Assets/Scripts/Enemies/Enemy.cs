@@ -18,7 +18,7 @@ namespace LastLamp
     /// Gives an EnemyBrain its senses and carries out its decisions with a NavMeshAgent.
     /// </summary>
     [RequireComponent(typeof(NavMeshAgent), typeof(AudioSource))]
-    public class Enemy : MonoBehaviour
+    public class Enemy : MonoBehaviour, IWickDriver
     {
         static readonly List<Enemy> Active = new List<Enemy>();
 
@@ -91,6 +91,7 @@ namespace LastLamp
         Quaternion startRotation;
 
         public EnemyState State => brain.State;
+        public float ClipSpeed => agent.velocity.magnitude;
 
         void Awake()
         {
