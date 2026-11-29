@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1296" height="1248" viewBox="0 0 108 104">
+<style>
+text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#1d1d1f}
+.title{font-size:2.4px;font-weight:bold}.h{font-size:1.5px;font-weight:bold}.t{font-size:1.15px}.s{font-size:.95px;fill:#555}
+.tag{font-size:1.05px;font-weight:bold;fill:#fff}
+.g1{stroke:#e4e1da;stroke-width:.03}.g5{stroke:#cdc8bd;stroke-width:.08}
+.yard{fill:#d9d6ce}.room{fill:#f4f1ea}
+.wall{fill:none;stroke:#222;stroke-width:.4}
+.gap{stroke:#f4f1ea;stroke-width:.5}
+.door{stroke:#8a5a2b;stroke-width:.2;stroke-dasharray:.6 .3}
+.locked{stroke:#b3261e;stroke-width:.4}
+.window{stroke:#4a90c2;stroke-width:.4}
+.pool{fill:#ffd54a;fill-opacity:.5;stroke:#c99700;stroke-width:.12}
+.beam{fill:#ffd54a;fill-opacity:.25;stroke:#c99700;stroke-width:.15;stroke-dasharray:.7 .4}
+.bulb{fill:#8a6500}
+.crate{fill:#a9793f;stroke:#5c3f1c;stroke-width:.12}
+.block{fill:#7c8288;stroke:#33373b;stroke-width:.15}
+.hide{fill:#2e7d4f}
+.cp{fill:#1565c0}.fl{fill:#b57f00}.note{fill:#6a4c93}.goal{fill:#b3261e}
+.wick{fill:#b3261e}
+.route{fill:none;stroke:#b3261e;stroke-width:.2;stroke-dasharray:.8 .5}
+.reach{fill:#b3261e;fill-opacity:.06;stroke:#b3261e;stroke-width:.15;stroke-dasharray:.3 .4}
+.foot{fill:#3a2a2a}
+.path{fill:none;stroke:#1565c0;stroke-width:.25;stroke-dasharray:.2 .5;stroke-linecap:round}
+.dim{stroke:#555;stroke-width:.1}
+</style>
+<rect x="0" y="0" width="108" height="104" class="room" style="fill:#fbfaf6"/>
+<text x="6" y="4" class="title" text-anchor="start">Last Lamp: level 4, the substation (draft 1)</text>
+<text x="6" y="6.2" class="s" text-anchor="start">Ground floor only. 1 grid square = 1 m, heavy lines every 5 m. North is up; the player starts at the bottom.</text>
+<g transform="translate(6,9)">
+<line x1="0" y1="0" x2="0" y2="92" class="g5"/>
+<line x1="1" y1="0" x2="1" y2="92" class="g1"/>
+<line x1="2" y1="0" x2="2" y2="92" class="g1"/>
+<line x1="3" y1="0" x2="3" y2="92" class="g1"/>
+<line x1="4" y1="0" x2="4" y2="92" class="g1"/>
+<line x1="5" y1="0" x2="5" y2="92" class="g5"/>
+<line x1="6" y1="0" x2="6" y2="92" class="g1"/>
+<line x1="7" y1="0" x2="7" y2="92" class="g1"/>
+<line x1="8" y1="0" x2="8" y2="92" class="g1"/>
+<line x1="9" y1="0" x2="9" y2="92" class="g1"/>
+<line x1="10" y1="0" x2="10" y2="92" class="g5"/>
+<line x1="11" y1="0" x2="11" y2="92" class="g1"/>
+<line x1="12" y1="0" x2="12" y2="92" class="g1"/>
+<line x1="13" y1="0" x2="13" y2="92" class="g1"/>
+<line x1="14" y1="0" x2="14" y2="92" class="g1"/>
+<line x1="15" y1="0" x2="15" y2="92" class="g5"/>
+<line x1="16" y1="0" x2="16" y2="92" class="g1"/>
+<line x1="17" y1="0" x2="17" y2="92" class="g1"/>
+<line x1="18" y1="0" x2="18" y2="92" class="g1"/>
+<line x1="19" y1="0" x2="19" y2="92" class="g1"/>
+<line x1="20" y1="0" x2="20" y2="92" class="g5"/>
+<line x1="21" y1="0" x2="21" y2="92" class="g1"/>
+<line x1="22" y1="0" x2="22" y2="92" class="g1"/>
+<line x1="23" y1="0" x2="23" y2="92" class="g1"/>
+<line x1="24" y1="0" x2="24" y2="92" class="g1"/>
+<line x1="25" y1="0" x2="25" y2="92" class="g5"/>
+<line x1="26" y1="0" x2="26" y2="92" class="g1"/>
+<line x1="27" y1="0" x2="27" y2="92" class="g1"/>
+<line x1="28" y1="0" x2="28" y2="92" class="g1"/>
+<line x1="29" y1="0" x2="29" y2="92" class="g1"/>
+<line x1="30" y1="0" x2="30" y2="92" class="g5"/>
+<line x1="31" y1="0" x2="31" y2="92" class="g1"/>
+<line x1="32" y1="0" x2="32" y2="92" class="g1"/>
+<line x1="33" y1="0" x2="33" y2="92" class="g1"/>
+<line x1="34" y1="0" x2="34" y2="92" class="g1"/>
+<line x1="35" y1="0" x2="35" y2="92" class="g5"/>
+<line x1="36" y1="0" x2="36" y2="92" class="g1"/>
+<line x1="37" y1="0" x2="37" y2="92" class="g1"/>
+<line x1="38" y1="0" x2="38" y2="92" class="g1"/>
+<line x1="39" y1="0" x2="39" y2="92" class="g1"/>
+<line x1="40" y1="0" x2="40" y2="92" class="g5"/>
+<line x1="41" y1="0" x2="41" y2="92" class="g1"/>
+<line x1="42" y1="0" x2="42" y2="92" class="g1"/>
+<line x1="43" y1="0" x2="43" y2="92" class="g1"/>
+<line x1="44" y1="0" x2="44" y2="92" class="g1"/>
+<line x1="45" y1="0" x2="45" y2="92" class="g5"/>
+<line x1="46" y1="0" x2="46" y2="92" class="g1"/>
+<line x1="47" y1="0" x2="47" y2="92" class="g1"/>
+<line x1="48" y1="0" x2="48" y2="92" class="g1"/>
+<line x1="49" y1="0" x2="49" y2="92" class="g1"/>
+<line x1="50" y1="0" x2="50" y2="92" class="g5"/>
+<line x1="51" y1="0" x2="51" y2="92" class="g1"/>
+<line x1="52" y1="0" x2="52" y2="92" class="g1"/>
+<line x1="53" y1="0" x2="53" y2="92" class="g1"/>
+<line x1="54" y1="0" x2="54" y2="92" class="g1"/>
+<line x1="55" y1="0" x2="55" y2="92" class="g5"/>
+<line x1="56" y1="0" x2="56" y2="92" class="g1"/>
+<line x1="57" y1="0" x2="57" y2="92" class="g1"/>
+<line x1="58" y1="0" x2="58" y2="92" class="g1"/>
+<line x1="59" y1="0" x2="59" y2="92" class="g1"/>
+<line x1="60" y1="0" x2="60" y2="92" class="g5"/>
+<line x1="61" y1="0" x2="61" y2="92" class="g1"/>
+<line x1="62" y1="0" x2="62" y2="92" class="g1"/>
+<line x1="63" y1="0" x2="63" y2="92" class="g1"/>
+<line x1="64" y1="0" x2="64" y2="92" class="g1"/>
+<line x1="0" y1="0" x2="64" y2="0" class="g5"/>
+<line x1="0" y1="1" x2="64" y2="1" class="g1"/>
+<line x1="0" y1="2" x2="64" y2="2" class="g1"/>
+<line x1="0" y1="3" x2="64" y2="3" class="g1"/>
+<line x1="0" y1="4" x2="64" y2="4" class="g1"/>
+<line x1="0" y1="5" x2="64" y2="5" class="g5"/>
+<line x1="0" y1="6" x2="64" y2="6" class="g1"/>
+<line x1="0" y1="7" x2="64" y2="7" class="g1"/>
+<line x1="0" y1="8" x2="64" y2="8" class="g1"/>
+<line x1="0" y1="9" x2="64" y2="9" class="g1"/>
+<line x1="0" y1="10" x2="64" y2="10" class="g5"/>
+<line x1="0" y1="11" x2="64" y2="11" class="g1"/>
+<line x1="0" y1="12" x2="64" y2="12" class="g1"/>
+<line x1="0" y1="13" x2="64" y2="13" class="g1"/>
+<line x1="0" y1="14" x2="64" y2="14" class="g1"/>
+<line x1="0" y1="15" x2="64" y2="15" class="g5"/>
+<line x1="0" y1="16" x2="64" y2="16" class="g1"/>
+<line x1="0" y1="17" x2="64" y2="17" class="g1"/>
+<line x1="0" y1="18" x2="64" y2="18" class="g1"/>
+<line x1="0" y1="19" x2="64" y2="19" class="g1"/>
+<line x1="0" y1="20" x2="64" y2="20" class="g5"/>
+<line x1="0" y1="21" x2="64" y2="21" class="g1"/>
+<line x1="0" y1="22" x2="64" y2="22" class="g1"/>
+<line x1="0" y1="23" x2="64" y2="23" class="g1"/>
+<line x1="0" y1="24" x2="64" y2="24" class="g1"/>
+<line x1="0" y1="25" x2="64" y2="25" class="g5"/>
+<line x1="0" y1="26" x2="64" y2="26" class="g1"/>
+<line x1="0" y1="27" x2="64" y2="27" class="g1"/>
+<line x1="0" y1="28" x2="64" y2="28" class="g1"/>
+<line x1="0" y1="29" x2="64" y2="29" class="g1"/>
+<line x1="0" y1="30" x2="64" y2="30" class="g5"/>
+<line x1="0" y1="31" x2="64" y2="31" class="g1"/>
+<line x1="0" y1="32" x2="64" y2="32" class="g1"/>
+<line x1="0" y1="33" x2="64" y2="33" class="g1"/>
+<line x1="0" y1="34" x2="64" y2="34" class="g1"/>
+<line x1="0" y1="35" x2="64" y2="35" class="g5"/>
+<line x1="0" y1="36" x2="64" y2="36" class="g1"/>
+<line x1="0" y1="37" x2="64" y2="37" class="g1"/>
+<line x1="0" y1="38" x2="64" y2="38" class="g1"/>
+<line x1="0" y1="39" x2="64" y2="39" class="g1"/>
+<line x1="0" y1="40" x2="64" y2="40" class="g5"/>
+<line x1="0" y1="41" x2="64" y2="41" class="g1"/>
+<line x1="0" y1="42" x2="64" y2="42" class="g1"/>
+<line x1="0" y1="43" x2="64" y2="43" class="g1"/>
+<line x1="0" y1="44" x2="64" y2="44" class="g1"/>
+<line x1="0" y1="45" x2="64" y2="45" class="g5"/>
+<line x1="0" y1="46" x2="64" y2="46" class="g1"/>
+<line x1="0" y1="47" x2="64" y2="47" class="g1"/>
+<line x1="0" y1="48" x2="64" y2="48" class="g1"/>
+<line x1="0" y1="49" x2="64" y2="49" class="g1"/>
+<line x1="0" y1="50" x2="64" y2="50" class="g5"/>
+<line x1="0" y1="51" x2="64" y2="51" class="g1"/>
+<line x1="0" y1="52" x2="64" y2="52" class="g1"/>
+<line x1="0" y1="53" x2="64" y2="53" class="g1"/>
+<line x1="0" y1="54" x2="64" y2="54" class="g1"/>
+<line x1="0" y1="55" x2="64" y2="55" class="g5"/>
+<line x1="0" y1="56" x2="64" y2="56" class="g1"/>
+<line x1="0" y1="57" x2="64" y2="57" class="g1"/>
+<line x1="0" y1="58" x2="64" y2="58" class="g1"/>
+<line x1="0" y1="59" x2="64" y2="59" class="g1"/>
+<line x1="0" y1="60" x2="64" y2="60" class="g5"/>
+<line x1="0" y1="61" x2="64" y2="61" class="g1"/>
+<line x1="0" y1="62" x2="64" y2="62" class="g1"/>
+<line x1="0" y1="63" x2="64" y2="63" class="g1"/>
+<line x1="0" y1="64" x2="64" y2="64" class="g1"/>
+<line x1="0" y1="65" x2="64" y2="65" class="g5"/>
+<line x1="0" y1="66" x2="64" y2="66" class="g1"/>
+<line x1="0" y1="67" x2="64" y2="67" class="g1"/>
+<line x1="0" y1="68" x2="64" y2="68" class="g1"/>
+<line x1="0" y1="69" x2="64" y2="69" class="g1"/>
+<line x1="0" y1="70" x2="64" y2="70" class="g5"/>
+<line x1="0" y1="71" x2="64" y2="71" class="g1"/>
+<line x1="0" y1="72" x2="64" y2="72" class="g1"/>
+<line x1="0" y1="73" x2="64" y2="73" class="g1"/>
+<line x1="0" y1="74" x2="64" y2="74" class="g1"/>
+<line x1="0" y1="75" x2="64" y2="75" class="g5"/>
+<line x1="0" y1="76" x2="64" y2="76" class="g1"/>
+<line x1="0" y1="77" x2="64" y2="77" class="g1"/>
+<line x1="0" y1="78" x2="64" y2="78" class="g1"/>
+<line x1="0" y1="79" x2="64" y2="79" class="g1"/>
+<line x1="0" y1="80" x2="64" y2="80" class="g5"/>
+<line x1="0" y1="81" x2="64" y2="81" class="g1"/>
+<line x1="0" y1="82" x2="64" y2="82" class="g1"/>
+<line x1="0" y1="83" x2="64" y2="83" class="g1"/>
+<line x1="0" y1="84" x2="64" y2="84" class="g1"/>
+<line x1="0" y1="85" x2="64" y2="85" class="g5"/>
+<line x1="0" y1="86" x2="64" y2="86" class="g1"/>
+<line x1="0" y1="87" x2="64" y2="87" class="g1"/>
+<line x1="0" y1="88" x2="64" y2="88" class="g1"/>
+<line x1="0" y1="89" x2="64" y2="89" class="g1"/>
+<line x1="0" y1="90" x2="64" y2="90" class="g5"/>
+<line x1="0" y1="91" x2="64" y2="91" class="g1"/>
+<line x1="0" y1="92" x2="64" y2="92" class="g1"/>
+<rect x="12" y="14" width="40" height="46" class="yard" fill-opacity=".75"/>
+<rect x="18" y="0" width="28" height="14" class="room" fill-opacity=".8"/>
+<rect x="0" y="40" width="12" height="16" class="room" fill-opacity=".8"/>
+<rect x="0" y="18" width="12" height="16" class="room" fill-opacity=".8"/>
+<rect x="52" y="40" width="12" height="16" class="room" fill-opacity=".8"/>
+<rect x="52" y="18" width="12" height="16" class="room" fill-opacity=".8"/>
+<rect x="18" y="60" width="28" height="16" class="room" fill-opacity=".8"/>
+<rect x="29" y="76" width="6" height="16" class="room" fill-opacity=".8"/>
+<rect x="12" y="14" width="40" height="46" class="wall" style="stroke-width:.15;stroke-dasharray:1 .5"/>
+<polygon class="beam" points="12,46.5 28,44.5 28,51.5 12,49.5"/>
+<polygon class="beam" points="52,46.5 36,44.5 36,51.5 52,49.5"/>
+<polygon class="beam" points="12,24.5 28,22.5 28,29.5 12,27.5"/>
+<polygon class="beam" points="52,24.5 36,22.5 36,29.5 52,27.5"/>
+<circle cx="32" cy="34" r="11" class="reach"/>
+<path class="route" d="M27 45 H37 V25 H27 Z"/>
+<rect x="29.4" y="32.5" width="1.4" height="2.8" class="foot" rx=".6"/>
+<rect x="33.2" y="32.5" width="1.4" height="2.8" class="foot" rx=".6"/>
+<text x="32" y="29" class="h" text-anchor="middle">GIANT</text>
+<text x="32" y="30.8" class="s" text-anchor="middle">about 15 m tall</text>
+<text x="32" y="38" class="s" text-anchor="middle">arm reach 11 m</text>
+<rect x="18" y="0" width="28" height="14" class="wall" />
+<rect x="0" y="40" width="12" height="16" class="wall" />
+<rect x="0" y="18" width="12" height="16" class="wall" />
+<rect x="52" y="40" width="12" height="16" class="wall" />
+<rect x="52" y="18" width="12" height="16" class="wall" />
+<rect x="18" y="60" width="28" height="16" class="wall" />
+<path class="wall" d="M29 76 V92 H35 V76"/>
+<line x1="30.5" y1="92" x2="33.5" y2="92" class="gap"/>
+<line x1="30.5" y1="92" x2="33.5" y2="92" class="door"/>
+<line x1="30.5" y1="76" x2="33.5" y2="76" class="gap"/>
+<line x1="30.5" y1="76" x2="33.5" y2="76" class="door"/>
+<line x1="30.5" y1="60" x2="33.5" y2="60" class="gap"/>
+<line x1="30.5" y1="60" x2="33.5" y2="60" class="door"/>
+<line x1="30.5" y1="14" x2="33.5" y2="14" class="gap"/>
+<line x1="30.5" y1="14" x2="33.5" y2="14" class="locked"/>
+<line x1="12" y1="52" x2="12" y2="54.5" class="gap"/>
+<line x1="12" y1="52" x2="12" y2="54.5" class="door"/>
+<line x1="12" y1="46" x2="12" y2="50" class="window"/>
+<line x1="4.5" y1="40" x2="7" y2="40" class="gap"/>
+<line x1="4.5" y1="40" x2="7" y2="40" class="door"/>
+<line x1="52" y1="52" x2="52" y2="54.5" class="gap"/>
+<line x1="52" y1="52" x2="52" y2="54.5" class="door"/>
+<line x1="52" y1="46" x2="52" y2="50" class="window"/>
+<line x1="56.5" y1="40" x2="59" y2="40" class="gap"/>
+<line x1="56.5" y1="40" x2="59" y2="40" class="door"/>
+<line x1="12" y1="30" x2="12" y2="32.5" class="gap"/>
+<line x1="12" y1="30" x2="12" y2="32.5" class="door"/>
+<line x1="12" y1="24" x2="12" y2="28" class="window"/>
+<line x1="4.5" y1="34" x2="7" y2="34" class="gap"/>
+<line x1="4.5" y1="34" x2="7" y2="34" class="door"/>
+<line x1="52" y1="30" x2="52" y2="32.5" class="gap"/>
+<line x1="52" y1="30" x2="52" y2="32.5" class="door"/>
+<line x1="52" y1="24" x2="52" y2="28" class="window"/>
+<line x1="56.5" y1="34" x2="59" y2="34" class="gap"/>
+<line x1="56.5" y1="34" x2="59" y2="34" class="door"/>
+<rect x="29" y="52" width="6" height="3" class="block" />
+<text x="32.0" y="53.85" class="tag" text-anchor="middle">TX</text>
+<rect x="20" y="35" width="5" height="4" class="block" />
+<text x="22.5" y="37.35" class="tag" text-anchor="middle">TX</text>
+<rect x="39" y="35" width="5" height="4" class="block" />
+<text x="41.5" y="37.35" class="tag" text-anchor="middle">TX</text>
+<rect x="20" y="16" width="5" height="4" class="block" />
+<text x="22.5" y="18.35" class="tag" text-anchor="middle">TX</text>
+<rect x="39" y="16" width="5" height="4" class="block" />
+<text x="41.5" y="18.35" class="tag" text-anchor="middle">TX</text>
+<rect x="15.1" y="37.1" width="1.8" height="1.8" class="crate" />
+<rect x="47.1" y="37.1" width="1.8" height="1.8" class="crate" />
+<rect x="15.1" y="55.6" width="1.8" height="1.8" class="crate" />
+<rect x="47.1" y="55.6" width="1.8" height="1.8" class="crate" />
+<rect x="22" y="63.5" width="1.2" height="8" class="block" />
+<rect x="26.5" y="63.5" width="1.2" height="8" class="block" />
+<rect x="36.3" y="63.5" width="1.2" height="8" class="block" />
+<rect x="40.8" y="63.5" width="1.2" height="8" class="block" />
+<rect x="2.1" y="51.1" width="1.8" height="1.8" class="crate" />
+<rect x="2.1" y="21.1" width="1.8" height="1.8" class="crate" />
+<rect x="60.1" y="51.1" width="1.8" height="1.8" class="crate" />
+<rect x="60.1" y="21.1" width="1.8" height="1.8" class="crate" />
+<rect x="20.1" y="2.1" width="1.8" height="1.8" class="crate" />
+<rect x="42.1" y="2.1" width="1.8" height="1.8" class="crate" />
+<rect x="6.1" y="43.1" width="1.8" height="1.8" class="crate" />
+<rect x="55.1" y="19.6" width="1.8" height="1.8" class="crate" />
+<circle cx="30" cy="87" r="2.6" class="pool"/>
+<circle cx="30" cy="87" r="0.3" class="bulb"/>
+<circle cx="34" cy="80" r="2.6" class="pool"/>
+<circle cx="34" cy="80" r="0.3" class="bulb"/>
+<circle cx="21" cy="73" r="2.6" class="pool"/>
+<circle cx="21" cy="73" r="0.3" class="bulb"/>
+<circle cx="43" cy="63" r="2.6" class="pool"/>
+<circle cx="43" cy="63" r="0.3" class="bulb"/>
+<circle cx="3.5" cy="44" r="2.6" class="pool"/>
+<circle cx="3.5" cy="44" r="0.3" class="bulb"/>
+<circle cx="60.5" cy="44" r="2.6" class="pool"/>
+<circle cx="60.5" cy="44" r="0.3" class="bulb"/>
+<circle cx="3.5" cy="30" r="2.6" class="pool"/>
+<circle cx="3.5" cy="30" r="0.3" class="bulb"/>
+<circle cx="60.5" cy="30" r="2.6" class="pool"/>
+<circle cx="60.5" cy="30" r="0.3" class="bulb"/>
+<circle cx="32" cy="57.5" r="2.6" class="pool"/>
+<circle cx="32" cy="57.5" r="0.3" class="bulb"/>
+<circle cx="32" cy="10" r="2.6" class="pool"/>
+<circle cx="32" cy="10" r="0.3" class="bulb"/>
+<rect x="0.29999999999999993" y="47.3" width="0.8" height="1.4" class="hide" />
+<text x="0.7" y="48.35" class="tag" text-anchor="middle">H</text>
+<rect x="62.9" y="47.3" width="0.8" height="1.4" class="hide" />
+<text x="63.3" y="48.35" class="tag" text-anchor="middle">H</text>
+<rect x="0.29999999999999993" y="24.3" width="0.8" height="1.4" class="hide" />
+<text x="0.7" y="25.35" class="tag" text-anchor="middle">H</text>
+<rect x="62.9" y="24.3" width="0.8" height="1.4" class="hide" />
+<text x="63.3" y="25.35" class="tag" text-anchor="middle">H</text>
+<rect x="18.6" y="65.3" width="0.8" height="1.4" class="hide" />
+<text x="19" y="66.35" class="tag" text-anchor="middle">H</text>
+<rect x="44.6" y="69.3" width="0.8" height="1.4" class="hide" />
+<text x="45" y="70.35" class="tag" text-anchor="middle">H</text>
+<line x1="24.3" y1="62" x2="24.3" y2="74" class="route"/>
+<circle cx="24.3" cy="62" r="0.55" class="wick"/>
+<line x1="8.5" y1="21" x2="8.5" y2="31" class="route"/>
+<circle cx="8.5" cy="21" r="0.55" class="wick"/>
+<line x1="55.5" y1="43" x2="55.5" y2="53" class="route"/>
+<circle cx="55.5" cy="43" r="0.55" class="wick"/>
+<circle cx="10.5" cy="48" r="1.15" class="fl"/>
+<text x="10.5" y="48.42" class="tag" text-anchor="middle">F1</text>
+<circle cx="53.5" cy="48" r="1.15" class="fl"/>
+<text x="53.5" y="48.42" class="tag" text-anchor="middle">F2</text>
+<circle cx="10.5" cy="26" r="1.15" class="fl"/>
+<text x="10.5" y="26.42" class="tag" text-anchor="middle">F3</text>
+<circle cx="53.5" cy="26" r="1.15" class="fl"/>
+<text x="53.5" y="26.42" class="tag" text-anchor="middle">F4</text>
+<circle cx="32" cy="89.5" r="1.15" class="cp"/>
+<text x="32" y="89.92" class="tag" text-anchor="middle">C1</text>
+<circle cx="32" cy="62.5" r="1.15" class="cp"/>
+<text x="32" y="62.92" class="tag" text-anchor="middle">C2</text>
+<circle cx="59" cy="47.5" r="1.15" class="cp"/>
+<text x="59" y="47.92" class="tag" text-anchor="middle">C3</text>
+<circle cx="32" cy="12" r="1.15" class="cp"/>
+<text x="32" y="12.42" class="tag" text-anchor="middle">C4</text>
+<circle cx="43" cy="74" r="1.15" class="note"/>
+<text x="43" y="74.42" class="tag" text-anchor="middle">N1</text>
+<circle cx="4" cy="19.8" r="1.15" class="note"/>
+<text x="4" y="20.220000000000002" class="tag" text-anchor="middle">N2</text>
+<circle cx="24" cy="11" r="1.15" class="note"/>
+<text x="24" y="11.42" class="tag" text-anchor="middle">N3</text>
+<circle cx="32" cy="2.5" r="1.15" class="goal"/>
+<text x="32" y="2.92" class="tag" text-anchor="middle">S</text>
+<circle cx="36" cy="3.5" r="1.15" class="goal"/>
+<text x="36" y="3.92" class="tag" text-anchor="middle">D</text>
+<path class="path" d="M32 88 V61.5 M32 59 L27 53 L13 53 M13 52.5 L24 49.5 H40 L51 52.5 M57.75 40 V34 M51 30.5 L40 25.5 H24 L13 30.5 M13 29.5 L32 20 V4.5"/>
+<text x="32" y="73.4" class="h" text-anchor="middle">BATTERY HALL</text>
+<text x="32" y="75" class="s" text-anchor="middle">28 × 16</text>
+<text x="28.3" y="84" class="h" text-anchor="end">TUNNEL</text>
+<text x="28.3" y="85.7" class="s" text-anchor="end">6 × 16</text>
+<text x="7.8" y="51.3" class="title" text-anchor="middle">A</text>
+<text x="7.8" y="53" class="t" text-anchor="middle">Workshop</text>
+<text x="7.8" y="54.4" class="s" text-anchor="middle">12 × 16</text>
+<text x="56.2" y="51.3" class="title" text-anchor="middle">C</text>
+<text x="56.2" y="53" class="t" text-anchor="middle">Pump house</text>
+<text x="56.2" y="54.4" class="s" text-anchor="middle">12 × 16</text>
+<text x="7.8" y="29.3" class="title" text-anchor="middle">B</text>
+<text x="7.8" y="31" class="t" text-anchor="middle">Relay house</text>
+<text x="7.8" y="32.4" class="s" text-anchor="middle">12 × 16</text>
+<text x="56.2" y="29.3" class="title" text-anchor="middle">D</text>
+<text x="56.2" y="31" class="t" text-anchor="middle">Store</text>
+<text x="56.2" y="32.4" class="s" text-anchor="middle">12 × 16</text>
+<text x="32" y="5.6" class="h" text-anchor="middle">CONTROL HOUSE</text>
+<text x="32" y="7.2" class="s" text-anchor="middle">28 × 14</text>
+<text x="32" y="42" class="h" text-anchor="middle">SWITCHYARD 40 × 46</text>
+<text x="6" y="37.3" class="s" text-anchor="middle">alley 6 m</text>
+<text x="60" y="37.3" class="s" text-anchor="middle">alley 6 m</text>
+</g>
+<text x="76" y="11" class="h" text-anchor="start">Legend</text>
+<circle cx="77.5" cy="13.6" r="1.1" class="pool"/>
+<text x="80.5" y="14" class="t" text-anchor="start">Lamp pool (real: r = 2.6 m)</text>
+<rect x="76.1" y="15.5" width="2.8" height="1.6" class="beam" />
+<text x="80.5" y="16.7" class="t" text-anchor="start">Floodlight beam, off at first</text>
+<circle cx="77.5" cy="19.0" r="1.15" class="fl"/>
+<text x="77.5" y="19.42" class="tag" text-anchor="middle">F1</text>
+<text x="80.5" y="19.4" class="t" text-anchor="start">Floodlight switch (at window)</text>
+<circle cx="77.5" cy="21.7" r="1.15" class="cp"/>
+<text x="77.5" y="22.12" class="tag" text-anchor="middle">C1</text>
+<text x="80.5" y="22.099999999999998" class="t" text-anchor="start">Checkpoint</text>
+<circle cx="77.5" cy="24.4" r="1.15" class="note"/>
+<text x="77.5" y="24.82" class="tag" text-anchor="middle">N1</text>
+<text x="80.5" y="24.799999999999997" class="t" text-anchor="start">Daughter's note</text>
+<circle cx="77.5" cy="27.099999999999998" r="1.15" class="goal"/>
+<text x="77.5" y="27.52" class="tag" text-anchor="middle">S</text>
+<text x="80.5" y="27.499999999999996" class="t" text-anchor="start">Master switch</text>
+<circle cx="77.5" cy="29.799999999999997" r="1.15" class="goal"/>
+<text x="77.5" y="30.22" class="tag" text-anchor="middle">D</text>
+<text x="80.5" y="30.199999999999996" class="t" text-anchor="start">Daughter</text>
+<circle cx="77.5" cy="32.5" r="0.55" class="wick"/>
+<text x="80.5" y="32.9" class="t" text-anchor="start">Wick</text>
+<line x1="76.1" y1="35.2" x2="78.9" y2="35.2" class="route"/>
+<text x="80.5" y="35.6" class="t" text-anchor="start">Patrol route</text>
+<circle cx="77.5" cy="37.900000000000006" r="1.1" class="reach"/>
+<text x="80.5" y="38.300000000000004" class="t" text-anchor="start">Giant arm reach</text>
+<rect x="76.8" y="40.20000000000001" width="1.4" height="0.8" class="hide" />
+<text x="80.5" y="41.00000000000001" class="t" text-anchor="start">Hiding spot 1.4 × 0.8</text>
+<rect x="76.6" y="42.40000000000001" width="1.8" height="1.8" class="crate" />
+<text x="80.5" y="43.70000000000001" class="t" text-anchor="start">Crate 1.8</text>
+<rect x="76.1" y="45.20000000000002" width="2.8" height="1.6" class="block" />
+<text x="80.5" y="46.40000000000001" class="t" text-anchor="start">Transformer / battery rack</text>
+<line x1="76.1" y1="48.70000000000002" x2="78.9" y2="48.70000000000002" class="door"/>
+<text x="80.5" y="49.100000000000016" class="t" text-anchor="start">Door</text>
+<line x1="76.1" y1="51.40000000000002" x2="78.9" y2="51.40000000000002" class="locked"/>
+<text x="80.5" y="51.80000000000002" class="t" text-anchor="start">Locked until the giant falls</text>
+<line x1="76.1" y1="54.10000000000002" x2="78.9" y2="54.10000000000002" class="window"/>
+<text x="80.5" y="54.50000000000002" class="t" text-anchor="start">Window</text>
+<line x1="76.1" y1="56.800000000000026" x2="78.9" y2="56.800000000000026" class="path"/>
+<text x="80.5" y="57.200000000000024" class="t" text-anchor="start">Intended order</text>
+<text x="76" y="61.90000000000003" class="h" text-anchor="start">Flow</text>
+<text x="76" y="64.30000000000003" class="t" text-anchor="start">1. Tunnel in (C1).</text>
+<text x="76" y="66.30000000000003" class="t" text-anchor="start">2. Battery hall: sneak past one Wick.</text>
+<text x="76" y="68.30000000000003" class="t" text-anchor="start">3. Yard door: first sight of the giant.</text>
+<text x="76" y="70.30000000000003" class="t" text-anchor="start">4. Slip to A, then C: F1, F2 burn its feet.</text>
+<text x="76" y="72.30000000000003" class="t" text-anchor="start">5. Alley to D, then B: F4, F3 burn its arms.</text>
+<text x="76" y="74.30000000000003" class="t" text-anchor="start">6. It falls; the control house opens.</text>
+<text x="76" y="76.30000000000003" class="t" text-anchor="start">7. Find her, throw the switch.</text>
+<text x="76" y="80.30000000000003" class="h" text-anchor="start">Game scale (from the code)</text>
+<text x="76" y="82.70000000000003" class="t" text-anchor="start">Walk 3, sprint 5.5, crouch 1.5 m/s</text>
+<text x="76" y="84.70000000000003" class="t" text-anchor="start">Wick patrol 1.8, chase 4.8 m/s</text>
+<text x="76" y="86.70000000000003" class="t" text-anchor="start">Wick sight 16 m, 110° wide</text>
+<text x="76" y="88.70000000000003" class="t" text-anchor="start">Noise: walk 6 m, sprint 14 m</text>
+<text x="76" y="90.70000000000003" class="t" text-anchor="start">Punch reach 2.5 m</text>
+<text x="76" y="92.70000000000003" class="t" text-anchor="start">Corridor 6 m; warehouse 30 × 50 m</text>
+<text x="76" y="96.70000000000003" class="h" text-anchor="start">Scale</text>
+<rect x="76" y="97.70000000000003" width="5" height="0.8" class="block" style="fill:#222"/>
+<rect x="81" y="97.70000000000003" width="5" height="0.8" class="block" style="fill:#fff"/>
+<rect x="86" y="97.70000000000003" width="5" height="0.8" class="block" style="fill:#222"/>
+<rect x="91" y="97.70000000000003" width="5" height="0.8" class="block" style="fill:#fff"/>
+<text x="76" y="100.10000000000004" class="s" text-anchor="middle">0</text>
+<text x="81" y="100.10000000000004" class="s" text-anchor="middle">5</text>
+<text x="86" y="100.10000000000004" class="s" text-anchor="middle">10</text>
+<text x="91" y="100.10000000000004" class="s" text-anchor="middle">15</text>
+<text x="96" y="100.10000000000004" class="s" text-anchor="middle">20</text>
+<text x="98.5" y="100.10000000000004" class="s" text-anchor="middle">m</text>
+</svg>
