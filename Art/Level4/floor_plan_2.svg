@@ -291,18 +291,8 @@ text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#1d1d1f}
 <text x="41.3" y="21.42" class="t" text-anchor="middle">L3</text>
 <circle cx="6.7" cy="21" r="1.15" class="beam"/>
 <text x="6.7" y="21.42" class="t" text-anchor="middle">L4</text>
-<circle cx="24" cy="70.5" r="1.15" class="cp"/>
-<text x="24" y="70.92" class="tag" text-anchor="middle">C1</text>
 <circle cx="24" cy="50" r="1.15" class="cp"/>
-<text x="24" y="50.42" class="tag" text-anchor="middle">C2</text>
-<circle cx="3" cy="38" r="1.15" class="cp"/>
-<text x="3" y="38.42" class="tag" text-anchor="middle">C3</text>
-<circle cx="45" cy="38" r="1.15" class="cp"/>
-<text x="45" y="38.42" class="tag" text-anchor="middle">C4</text>
-<circle cx="44.2" cy="22" r="1.15" class="cp"/>
-<text x="44.2" y="22.42" class="tag" text-anchor="middle">C5</text>
-<circle cx="3.8" cy="22" r="1.15" class="cp"/>
-<text x="3.8" y="22.42" class="tag" text-anchor="middle">C6</text>
+<text x="24" y="50.42" class="tag" text-anchor="middle">C</text>
 <circle cx="31.5" cy="58" r="1.15" class="note"/>
 <text x="31.5" y="58.42" class="tag" text-anchor="middle">N1</text>
 <circle cx="17" cy="7" r="1.15" class="note"/>
@@ -346,8 +336,8 @@ text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#1d1d1f}
 <text x="61.5" y="27.02000000000001" class="tag" text-anchor="middle">1</text>
 <text x="64.5" y="27.000000000000007" class="t" text-anchor="start">Where bell 1 to 4 draws it</text>
 <circle cx="61.5" cy="29.20000000000001" r="1.15" class="cp"/>
-<text x="61.5" y="29.62000000000001" class="tag" text-anchor="middle">C1</text>
-<text x="64.5" y="29.60000000000001" class="t" text-anchor="start">Checkpoint (C3-C6 save a burn)</text>
+<text x="61.5" y="29.62000000000001" class="tag" text-anchor="middle">C</text>
+<text x="64.5" y="29.60000000000001" class="t" text-anchor="start">The one checkpoint</text>
 <circle cx="61.5" cy="31.80000000000001" r="1.15" class="note"/>
 <text x="61.5" y="32.22000000000001" class="tag" text-anchor="middle">N1</text>
 <text x="64.5" y="32.20000000000001" class="t" text-anchor="start">Daughter's note</text>
@@ -392,7 +382,7 @@ text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#1d1d1f}
 <text x="66.7" y="70.82000000000001" class="tag" text-anchor="middle">L4</text>
 <circle cx="65.8" cy="73.9" r="1.15" class="note"/>
 <text x="65.8" y="74.32000000000001" class="tag" text-anchor="middle">N2</text>
-<text x="70" y="69.4" class="t" text-anchor="start">Upper lamp about 5.5 m up</text>
+<text x="70" y="69.4" class="t" text-anchor="start">Upper lamp about 7 m up</text>
 <text x="70" y="71.30000000000001" class="t" text-anchor="start">Low towers about 5 m tall</text>
 <text x="70" y="73.2" class="t" text-anchor="start">Tall towers about 9 m tall</text>
 <text x="70" y="75.10000000000001" class="t" text-anchor="start">Crawling giant about 6 m high</text>
