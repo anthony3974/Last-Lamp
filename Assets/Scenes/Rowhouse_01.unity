@@ -17339,14 +17339,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 392cf2b5ecd6733ab92fc339672d0440, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  finishedText: 'YOU MADE IT
-
-
-    E  Restart'
+  finishedText: YOU MADE IT
   radius: 1.8
-  nextLevel: 
+  nextLevel: Substation_01
   holdSeconds: 2
-  restartLevel: Warehouse_01
+  restartLevel: 
 --- !u!4 &1438650632
 Transform:
   m_ObjectHideFlags: 0
