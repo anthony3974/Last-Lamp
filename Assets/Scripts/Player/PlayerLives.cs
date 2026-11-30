@@ -28,7 +28,7 @@ namespace LastLamp
         /// <summary>Raised each time the player is sent back to a checkpoint: after a catch, or a restart from the pause menu.</summary>
         public event Action SentBack;
 
-        /// <summary>Raised the first time the player reaches each checkpoint, not counting the first one.</summary>
+        /// <summary>Raised the first time the player reaches each checkpoint, not counting one the level starts them on.</summary>
         public event Action<Checkpoint> CheckpointReached;
 
         /// <summary>
@@ -48,7 +48,10 @@ namespace LastLamp
             Lives = maxLives;
         }
 
-        /// <summary>A new level begins: full lives, standing on its first checkpoint, which counts as reached.</summary>
+        /// <summary>
+        /// A new level begins, with the player already at its start: full lives, and its first checkpoint to fall back on.
+        /// Starting on that checkpoint counts as reaching it; a level that starts some way off announces it like any other.
+        /// </summary>
         public void StartLevel(Checkpoint first)
         {
             Lives = maxLives;
@@ -56,7 +59,7 @@ namespace LastLamp
             firstCheckpoint = first;
             current = first;
             onCurrent = false;
-            if (first != null) reachedBefore.Add(first);
+            if (first != null && Checkpoint.At(transform.position) == first) reachedBefore.Add(first);
         }
 
         /// <summary>
