@@ -8,7 +8,7 @@ PC is the main platform. Mobile may come later.
 
 ## Current state
 
-Early prototype with four levels, the last of them still being built. The levels are still mostly plain shapes, but the player and the monster are finished models.
+Early prototype with four levels, the last of them still being built: its boss fight plays through to the master switch, but the ending isn't in yet. The levels are still mostly plain shapes, but the player and the monster are finished models.
 
 The `Main` scene holds everything the levels share: the player, the camera, the HUD and the night's light and sky. Each level is a scene of its own that loads alongside `Main` in the background, so a level can be edited without touching the others. Areas can also be joined into one world, where the next area loads as you approach it (two at a time), so you cross with no break. The warehouse and the rowhouse beside it are joined this way.
 
@@ -31,6 +31,8 @@ Working so far:
 - Doors you can open and close. A shut door blocks a monster's view, and monsters never follow you out of the warehouse.
 - Getting caught: lives, checkpoints, one punch and one dodge.
 - A title screen and a pause menu (Esc): Resume, Restart from checkpoint and Quit to title, with the mouse or the keyboard. Everything stops while paused.
+- Saving, with Continue on the title screen.
+- Bell ropes and tower lamps, and the giant: ring it to a tower and burn it limb by limb.
 
 See [PLAN.md](PLAN.md) for what's next.
 
