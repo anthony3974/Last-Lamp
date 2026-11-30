@@ -45,6 +45,97 @@ namespace LastLamp.Tests
             }
         }
 
+        [TestCase(0f)]
+        [TestCase(1f)]
+        [TestCase(1.8f)]
+        [TestCase(2.3f)]
+        [TestCase(4.8f)]
+        public void TheKneesNeverBendBackwardOrDropToTheFloor(float speed)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Wick.prefab");
+            // High above whatever scene happens to be open, so its own height is the floor.
+            var wick = Object.Instantiate(prefab, Vector3.up * 1000f, Quaternion.identity);
+            try
+            {
+                var animator = wick.GetComponent<Animator>();
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                animator.Rebind();
+                animator.SetFloat("Speed", speed);
+                var posing = wick.GetComponent<WickAnimator>();
+                // Long enough for two strides of the walk.
+                for (int frame = 0; frame < 90; frame++)
+                {
+                    animator.Update(1f / 30f);
+                    posing.PoseOverClip();
+                    foreach (var leg in new[]
+                    {
+                        (HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot),
+                        (HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot),
+                    })
+                    {
+                        Vector3 hip = animator.GetBoneTransform(leg.Item1).position;
+                        Vector3 knee = animator.GetBoneTransform(leg.Item2).position;
+                        Vector3 ankle = animator.GetBoneTransform(leg.Item3).position;
+                        Vector3 bend = knee - hip - Vector3.Project(knee - hip, ankle - hip);
+                        Vector3 front = WickAnimator.KneeSide(ankle - hip, wick.transform.rotation, 0f);
+                        Assert.That(Vector3.Dot(bend, front.normalized), Is.GreaterThan(-0.005f), $"{leg.Item2}, frame {frame}");
+                        Assert.That(knee.y - wick.transform.position.y, Is.GreaterThan(0.3f), $"{leg.Item2}, frame {frame}");
+                    }
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(wick);
+            }
+        }
+
+        [Test]
+        public void APoseTheAnimatorHasNotRewrittenIsLeftAsItIs()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Wick.prefab");
+            var wick = Object.Instantiate(prefab, Vector3.up * 1000f, Quaternion.identity);
+            try
+            {
+                var animator = wick.GetComponent<Animator>();
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                animator.Rebind();
+                animator.SetFloat("Speed", 1.8f);
+                animator.Update(0.5f);
+                var posing = wick.GetComponent<WickAnimator>();
+                posing.PoseOverClip();
+                Transform hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+                Transform spine = animator.GetBoneTransform(HumanBodyBones.Spine);
+                Vector3 place = hips.localPosition;
+                Quaternion turn = spine.localRotation;
+
+                // As off screen, where the pose is changed again and again with nothing writing it afresh.
+                for (int i = 0; i < 20; i++) posing.PoseOverClip();
+
+                Assert.That(Vector3.Distance(hips.localPosition, place), Is.LessThan(0.0001f));
+                Assert.That(Quaternion.Angle(spine.localRotation, turn), Is.LessThan(0.01f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(wick);
+            }
+        }
+
+        [TestCase(-1f)]
+        [TestCase(1f)]
+        public void AKneePointsToTheFrontOfItsLegHoweverTheLegSwings(float side)
+        {
+            Vector3 standing = WickAnimator.KneeSide(Vector3.down, Quaternion.identity, side);
+            Assert.That(standing.z, Is.GreaterThan(0.9f));
+            Assert.That(standing.x * side, Is.GreaterThan(0f), "Out to its own side.");
+
+            // Kicked out behind, the knee faces the ground; raised ahead, the sky.
+            Assert.That(WickAnimator.KneeSide(Vector3.back, Quaternion.identity, side).y, Is.LessThan(-0.9f));
+            Assert.That(WickAnimator.KneeSide(Vector3.forward, Quaternion.identity, side).y, Is.GreaterThan(0.9f));
+
+            Quaternion turned = Quaternion.Euler(0f, 90f, 0f);
+            Assert.That(WickAnimator.KneeSide(Vector3.down, turned, side).x, Is.GreaterThan(0.9f));
+        }
+
         [Test]
         public void ClawsAboveTheFloorAreLeftAlone()
         {
