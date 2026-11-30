@@ -14,6 +14,8 @@ namespace LastLamp
         Attack,
         /// <summary>Reeling from a burn.</summary>
         Burned,
+        /// <summary>Down for good, with all its limbs burned.</summary>
+        Fallen,
     }
 
     /// <summary>
@@ -57,7 +59,10 @@ namespace LastLamp
             }
         }
 
-        bool IsBusy => Mode == GiantMode.Attack || Mode == GiantMode.Burned;
+        bool IsBusy => Mode == GiantMode.Attack || Mode == GiantMode.Burned || Mode == GiantMode.Fallen;
+
+        /// <summary>How far through a grab's wind-up it is, from 0 to 1, or 0 when it isn't grabbing.</summary>
+        public float GrabProgress => Mode == GiantMode.Attack ? Mathf.Clamp01(1f - secondsLeft / WindupSeconds) : 0f;
 
         public void Reset() => Enter(GiantMode.Patrol, -1, 0f);
 
@@ -98,10 +103,13 @@ namespace LastLamp
 
         public void Burn() => Enter(GiantMode.Burned, -1, BurnedSeconds);
 
+        /// <summary>It goes down, and hears nothing more until it is reset.</summary>
+        public void Fall() => Enter(GiantMode.Fallen, -1, 0f);
+
         /// <returns>True on the one tick in which a grab lands.</returns>
         public bool Tick(float deltaTime)
         {
-            if (Mode != GiantMode.Search && !IsBusy) return false;
+            if (Mode == GiantMode.Fallen || (Mode != GiantMode.Search && !IsBusy)) return false;
 
             secondsLeft -= deltaTime;
             if (secondsLeft > 0f) return false;

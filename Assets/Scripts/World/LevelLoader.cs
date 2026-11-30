@@ -22,8 +22,9 @@ namespace LastLamp
     /// A new level (New Game, the corridor's end, a restart) replaces every loaded level behind a fade to black, with the
     /// player on its start and fresh lives.
     ///
-    /// The game saves itself (<see cref="SaveGame"/>) as each level begins, at each checkpoint and after each catch.
-    /// Continue loads the saved level and puts the player on the saved checkpoint with the saved lives.
+    /// The game saves itself (<see cref="SaveGame"/>) as each level begins, at each checkpoint, after each catch and as
+    /// each of the giant's limbs burns. Continue loads the saved level and puts the player on the saved checkpoint with
+    /// the saved lives, and the giant with its saved burns.
     ///
     /// Areas joined into one world stream instead: standing in an <see cref="AreaLink"/> loads the area on the other
     /// side in the background, and an area the player has left unloads once they are out of every link to it. At most
@@ -88,12 +89,14 @@ namespace LastLamp
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
             lives.Progressed += OnProgressed;
+            Giant.LimbBurned += OnProgressed;
         }
 
         void OnDisable()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
             lives.Progressed -= OnProgressed;
+            Giant.LimbBurned -= OnProgressed;
         }
 
         void OnDestroy()
@@ -203,6 +206,7 @@ namespace LastLamp
             Checkpoint checkpoint = save.atCheckpoint ? Checkpoint.Nearest(level.gameObject.scene, save.checkpoint) : null;
             if (checkpoint != null) player.StartAt(checkpoint.Position, Quaternion.Euler(0f, save.facing, 0f));
             lives.Restore(checkpoint, save.lives);
+            if (Giant.Current != null) Giant.Current.Restore(save.giantBurns);
         }
 
         void OnProgressed()
@@ -223,7 +227,8 @@ namespace LastLamp
                 atCheckpoint = checkpoint != null,
                 checkpoint = checkpoint != null ? checkpoint.Position : Vector3.zero,
                 facing = Quaternion.LookRotation(player.LookDirection).eulerAngles.y,
-                lives = lives.Lives
+                lives = lives.Lives,
+                giantBurns = Giant.Current != null ? Giant.Current.BurnMask : 0
             });
         }
 

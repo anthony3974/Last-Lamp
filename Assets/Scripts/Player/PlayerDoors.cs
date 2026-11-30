@@ -12,7 +12,7 @@ namespace LastLamp
     {
         PlayerController player;
 
-        /// <summary>The door Interact would open or close right now, or null.</summary>
+        /// <summary>The door Interact would open or close right now, or a locked one in reach, or null.</summary>
         public Door DoorInReach { get; private set; }
 
         /// <summary>The bell rope, lever or the like Interact would use right now, or null.</summary>
@@ -45,7 +45,7 @@ namespace LastLamp
             }
 
             Door door = Door.NearestInReach(transform.position);
-            if (door == null || !door.CanToggle(transform.position)) return;
+            if (door == null || (!door.IsLocked && !door.CanToggle(transform.position))) return;
 
             DoorInReach = door;
             if (player.InteractPressed && !player.IsAirborne) door.Toggle(transform.position);

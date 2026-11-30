@@ -6,11 +6,15 @@ namespace LastLamp
 {
     /// <summary>
     /// The giant in the substation's yard: a Wick several times life size. Gives a <see cref="GiantBrain"/> its bells and
-    /// sounds, walks it along its <see cref="GiantPaths"/> and burns it when a tower's lamp is lit with its foot there.
+    /// sounds, walks it along its <see cref="GiantPaths"/> and burns a limb when a tower's lamp is lit with it there
+    /// (<see cref="GiantBurns"/>). With both feet burned it crawls (<see cref="GiantCrawl"/>), and with all four it falls,
+    /// which unlocks the control house. Burns stay after a catch, go with the last life, and are saved with the game.
     /// It sits on the floor at its middle, with the scaled-up Wick as a child.
     /// It has no collider and can't be punched. A catch is the same as any other: a life, and back to the checkpoint.
     /// </summary>
-    [RequireComponent(typeof(AudioSource))]
+    [RequireComponent(typeof(AudioSource), typeof(GiantCrawl))]
+    // Its pose goes over the Wick's, so it comes after it.
+    [DefaultExecutionOrder(100)]
     public class Giant : MonoBehaviour, IWickDriver
     {
         [Serializable]
@@ -20,14 +24,11 @@ namespace LastLamp
             public LampLever lamp;
             [Tooltip("Where the giant stands when it answers this bell.")]
             public Transform spot;
-            [Tooltip("Whether this lamp can burn it yet.")]
-            public bool burns;
-            [Tooltip("The limb this lamp burns.")]
+            [Tooltip("The limb this lamp burns: a foot, or a hand for an arm.")]
             public HumanBodyBones limb = HumanBodyBones.LeftFoot;
             [Tooltip("Shown on the limb once it is burned.")]
             public GameObject burnMark;
 
-            [NonSerialized] public bool burned;
             [NonSerialized] public Action pulled;
         }
 
@@ -43,6 +44,8 @@ namespace LastLamp
         [SerializeField] Tower[] towers;
         [Tooltip("Where it wanders between bells, in order. Each must be on a spur to one of the towers' spots.")]
         [SerializeField] Transform[] patrol;
+        [Tooltip("The control house's door. Locked until the giant is down.")]
+        [SerializeField] Door controlDoor;
         [SerializeField] AudioClip heardSound;
         [SerializeField] AudioClip grabSound;
         [SerializeField] AudioClip burnSound;
@@ -59,6 +62,12 @@ namespace LastLamp
         [Tooltip("Seconds it waits at each patrol point.")]
         [SerializeField] float patrolPause = 2f;
 
+        [Header("Going down (seconds)")]
+        [Tooltip("How long it takes to get down on its hands and knees once both feet are burned.")]
+        [SerializeField] float crawlSeconds = 2f;
+        [Tooltip("How long it takes to fall once all four limbs are burned.")]
+        [SerializeField] float fallSeconds = 1.8f;
+
         [Header("Feet on the floor (metres)")]
         [Tooltip("How far the idle reaches under the model's origin, which it is raised by.")]
         [SerializeField] float idleLift = 0.09f;
@@ -74,6 +83,7 @@ namespace LastLamp
 
         readonly GiantBrain brain = new GiantBrain();
         readonly List<Vector3> route = new List<Vector3>();
+        readonly GiantBurns burns = new GiantBurns();
 
         PlayerController player;
         PlayerLives lives;
@@ -87,20 +97,24 @@ namespace LastLamp
         int patrolIndex;
         float pauseLeft;
         bool walking;
+        GiantCrawl body;
+        float crawling;
+        float fallen;
+
+        /// <summary>The giant in the loaded level, or null.</summary>
+        public static Giant Current { get; private set; }
+
+        /// <summary>Raised as a limb burns.</summary>
+        public static event Action LimbBurned;
 
         public EnemyState State => brain.State;
-        public float ClipSpeed => walking ? WalkClip : 0f;
+        // Off its feet, the walk would only fight the crawl.
+        public float ClipSpeed => walking && !burns.Crawls ? WalkClip : 0f;
         internal GiantMode Mode => brain.Mode;
 
-        public int BurnedLimbs
-        {
-            get
-            {
-                int count = 0;
-                foreach (Tower tower in towers) if (tower.burned) count++;
-                return count;
-            }
-        }
+        public int BurnedLimbs => burns.Count;
+        /// <summary>Which limbs are burned, as a saved game keeps them.</summary>
+        public int BurnMask => burns.Mask;
 
         float SpeedFactor => Mathf.Pow(burnedSlowing, BurnedLimbs);
 
@@ -109,6 +123,7 @@ namespace LastLamp
             player = PlayerController.Current;
             lives = player.GetComponent<PlayerLives>();
             voice = GetComponent<AudioSource>();
+            body = GetComponent<GiantCrawl>();
             alertBlock = new MaterialPropertyBlock();
             startPosition = transform.position;
             startRotation = transform.rotation;
@@ -124,6 +139,7 @@ namespace LastLamp
 
         void OnEnable()
         {
+            Current = this;
             Noise.Emitted += Hear;
             lives.SentBack += StartOver;
             lives.Caught += OnCaught;
@@ -137,6 +153,7 @@ namespace LastLamp
 
         void OnDisable()
         {
+            if (Current == this) Current = null;
             Noise.Emitted -= Hear;
             lives.SentBack -= StartOver;
             lives.Caught -= OnCaught;
@@ -145,9 +162,11 @@ namespace LastLamp
 
         void Start() => ShowMode();
 
-        // Every catch, and a restart from the pause menu, puts it back where it began. Its burns stay.
+        // Every catch, and a restart from the pause menu, puts it back where it began. Its burns stay. Once down, it stays.
         void StartOver()
         {
+            if (burns.Down) return;
+
             brain.Reset();
             transform.SetPositionAndRotation(startPosition, startRotation);
             route.Clear();
@@ -165,11 +184,29 @@ namespace LastLamp
 
         void ClearBurns()
         {
+            burns.Clear();
+            ShowBurns();
+        }
+
+        /// <summary>Takes up the burns of a saved game, already down on its knees, or flat, as they leave it.</summary>
+        public void Restore(int mask)
+        {
+            burns.Restore(mask);
+            if (burns.Down) brain.Fall();
+            ShowBurns();
+            ShowMode();
+        }
+
+        // The embers, the pose and the door all follow from the burns at once.
+        void ShowBurns()
+        {
             foreach (Tower tower in towers)
             {
-                tower.burned = false;
-                if (tower.burnMark != null) tower.burnMark.SetActive(false);
+                if (tower.burnMark != null) tower.burnMark.SetActive(burns.Has(tower.limb));
             }
+            crawling = burns.Crawls ? 1f : 0f;
+            fallen = burns.Down ? 1f : 0f;
+            controlDoor.SetLocked(!burns.Down);
         }
 
         void HearBell(int bell)
@@ -225,7 +262,21 @@ namespace LastLamp
             }
 
             CheckBurns();
+            GoDown();
             wick.speed = playback * SpeedFactor;
+        }
+
+        // Onto its knees, and later flat. The door gives once it has hit the ground.
+        void GoDown()
+        {
+            if (burns.Crawls) crawling = Mathf.MoveTowards(crawling, 1f, Time.deltaTime / crawlSeconds);
+            if (!burns.Down || fallen >= 1f) return;
+
+            fallen = Mathf.MoveTowards(fallen, 1f, Time.deltaTime / fallSeconds);
+            if (fallen < 1f) return;
+
+            controlDoor.SetLocked(false);
+            Say(burnSound, 0.25f);
         }
 
         void Patrol()
@@ -285,14 +336,15 @@ namespace LastLamp
         {
             foreach (Tower tower in towers)
             {
-                if (!tower.burns || tower.burned) continue;
                 if (!GiantBrain.Burns(tower.lamp.IsLit, FlatDistance(tower.spot.position))) continue;
+                if (!burns.Burn(tower.limb)) continue;
 
-                tower.burned = true;
                 if (tower.burnMark != null) tower.burnMark.SetActive(true);
-                brain.Burn();
+                if (burns.Down) brain.Fall();
+                else brain.Burn();
                 route.Clear();
                 ShowMode();
+                LimbBurned?.Invoke();
             }
         }
 
@@ -303,18 +355,40 @@ namespace LastLamp
             local.y = Mathf.Lerp(idleLift, walkLift, wick.GetFloat(Speed) / WalkClip);
             model.localPosition = local;
 
+            body.Pose(wick, new CrawlState
+            {
+                crawl = crawling,
+                fall = fallen,
+                shake = brain.Mode == GiantMode.Burned ? 1f : 0f,
+                walking = walking,
+                grab = brain.GrabProgress,
+                grabAt = heardAt,
+                leftArmBurned = burns.Has(HumanBodyBones.LeftHand),
+                rightArmBurned = burns.Has(HumanBodyBones.RightHand),
+            });
+
             foreach (Tower tower in towers)
             {
-                if (tower.burned && tower.burnMark != null)
-                    tower.burnMark.transform.position = wick.GetBoneTransform(tower.limb).position;
+                if (burns.Has(tower.limb) && tower.burnMark != null) tower.burnMark.transform.position = BurnPoint(tower.limb);
             }
+        }
+
+        // The ember sits on a burned foot, or halfway along a burned arm's forearm.
+        Vector3 BurnPoint(HumanBodyBones limb)
+        {
+            Vector3 end = wick.GetBoneTransform(limb).position;
+            if (!GiantBurns.IsArm(limb)) return end;
+
+            var elbow = limb == HumanBodyBones.LeftHand ? HumanBodyBones.LeftLowerArm : HumanBodyBones.RightLowerArm;
+            return Vector3.Lerp(wick.GetBoneTransform(elbow).position, end, 0.5f);
         }
 
         // The seam's colour, and a sound as it notices, grabs or is burned.
         void ShowMode()
         {
             shownMode = brain.Mode;
-            alertBlock.SetColor(BaseColor, AlertColours.For(brain.State));
+            // The seam goes dark once it is down.
+            alertBlock.SetColor(BaseColor, shownMode == GiantMode.Fallen ? Color.black : AlertColours.For(brain.State));
             alertLight.SetPropertyBlock(alertBlock);
 
             if (shownMode == GiantMode.Investigate) Say(heardSound, 0.55f);

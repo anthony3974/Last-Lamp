@@ -55,14 +55,24 @@ namespace LastLamp.Tests
             }
         }
 
-        [Test]
-        public void OnlyTowerABurnsItSoFar()
+        [TestCase("Tower_A", HumanBodyBones.LeftFoot)]
+        [TestCase("Tower_C", HumanBodyBones.RightFoot)]
+        [TestCase("Tower_B", HumanBodyBones.LeftHand)]
+        [TestCase("Tower_D", HumanBodyBones.RightHand)]
+        public void EachTowerBurnsItsOwnLimb(string tower, HumanBodyBones limb)
         {
-            for (int i = 0; i < 4; i++)
-            {
-                bool burns = towers.GetArrayElementAtIndex(i).FindPropertyRelative("burns").boolValue;
-                Assert.That(burns, Is.EqualTo(((Transform)Of(i, "spot")).parent.name == "Tower_A"));
-            }
+            int i = Enumerable.Range(0, 4).Single(n => ((Transform)Of(n, "spot")).parent.name == tower);
+            Assert.That(towers.GetArrayElementAtIndex(i).FindPropertyRelative("limb").intValue, Is.EqualTo((int)limb));
+            Assert.That(Of(i, "burnMark"), Is.Not.Null);
+        }
+
+        [Test]
+        public void TheControlHouseIsLockedWhileItStands()
+        {
+            var door = (Door)new SerializedObject(giant).FindProperty("controlDoor").objectReferenceValue;
+            Assert.That(door, Is.Not.Null);
+            Assert.That(door.name, Is.EqualTo("Door_Control"));
+            Assert.That(door.IsLocked, Is.True);
         }
 
         [Test]

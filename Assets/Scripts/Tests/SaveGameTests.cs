@@ -31,7 +31,7 @@ namespace LastLamp.Tests
         {
             SaveGame.Write(new SaveGame
             {
-                level = "Warehouse_01", atCheckpoint = true, checkpoint = new Vector3(19.94f, 0.05f, 36.85f), facing = 90f, lives = 2
+                level = "Warehouse_01", atCheckpoint = true, checkpoint = new Vector3(19.94f, 0.05f, 36.85f), facing = 90f, lives = 2, giantBurns = 96
             });
 
             SaveGame save = SaveGame.Read();
@@ -40,6 +40,7 @@ namespace LastLamp.Tests
             Assert.That(save.checkpoint, Is.EqualTo(new Vector3(19.94f, 0.05f, 36.85f)));
             Assert.That(save.facing, Is.EqualTo(90f));
             Assert.That(save.lives, Is.EqualTo(2));
+            Assert.That(save.giantBurns, Is.EqualTo(96));
         }
 
         [TestCase("not a save")]

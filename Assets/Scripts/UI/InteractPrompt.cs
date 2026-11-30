@@ -19,6 +19,7 @@ namespace LastLamp
         [SerializeField] string leaveText = "E  Leave";
         [SerializeField] string openText = "E  Open";
         [SerializeField] string closeText = "E  Close";
+        [SerializeField] string lockedText = "Locked";
 
         void Update()
         {
@@ -35,7 +36,8 @@ namespace LastLamp
             else if (doors != null && doors.DoorInReach != null)
             {
                 label.enabled = true;
-                label.text = doors.DoorInReach.IsOpen ? closeText : openText;
+                Door door = doors.DoorInReach;
+                label.text = door.IsLocked ? lockedText : door.IsOpen ? closeText : openText;
             }
             else
             {

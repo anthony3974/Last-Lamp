@@ -5,8 +5,10 @@ namespace LastLamp
 {
     /// <summary>
     /// The one saved game: the level, where in it the player was, and their lives. <see cref="LevelLoader"/> writes it
-    /// as each level begins, at each checkpoint touched and after each catch, and Continue on the title screen reads it.
-    /// Nothing else is kept, so a loaded level starts over: monsters, doors and bells are as they first were.
+    /// as each level begins, at each checkpoint touched, after each catch and as a limb of the giant burns, and Continue on
+    /// the title screen reads it.
+    /// Beyond those it keeps only the giant's burns, so a loaded level starts over: monsters, doors and bells are as they
+    /// first were.
     /// It lives in Player Prefs, which are written to disk at once, so it outlasts a crash.
     /// </summary>
     [Serializable]
@@ -24,6 +26,8 @@ namespace LastLamp
         /// <summary>Which way the player was looking there, in degrees around Y.</summary>
         public float facing;
         public int lives;
+        /// <summary>The giant's burned limbs (<see cref="Giant.BurnMask"/>), 0 in a level without it.</summary>
+        public int giantBurns;
 
         internal static void Write(SaveGame save)
         {

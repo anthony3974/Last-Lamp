@@ -31,6 +31,10 @@ namespace LastLamp
         [Tooltip("How far the creak carries to monsters, in metres. 0 is silent to them.")]
         [SerializeField] float noiseRadius = 0f;
 
+        [Header("Lock")]
+        [Tooltip("A locked door can't be opened until something unlocks it.")]
+        [SerializeField] bool locked;
+
         [Header("Close behind the player")]
         [Tooltip("Swings shut on its own after the player comes through to the inside and is clear of the leaves. They can open it again.")]
         [SerializeField] bool closeBehindPlayer;
@@ -49,6 +53,7 @@ namespace LastLamp
         float closeWait;
 
         public bool IsOpen => target > 0f;
+        public bool IsLocked => locked && !IsOpen;
         public bool IsMoving => !Mathf.Approximately(amount, target);
 
         float HingeX => Mathf.Abs(leftLeaf.localPosition.x);
@@ -80,10 +85,13 @@ namespace LastLamp
             return nearest;
         }
 
-        /// <summary>False while the door is swinging, or if closing it now would hit the player.</summary>
+        /// <summary>Locking a door that stands open takes hold once it is shut.</summary>
+        public void SetLocked(bool value) => locked = value;
+
+        /// <summary>False while the door is locked or swinging, or if closing it now would hit the player.</summary>
         public bool CanToggle(Vector3 playerPosition)
         {
-            if (IsMoving) return false;
+            if (IsLocked || IsMoving) return false;
             if (!IsOpen) return true;
             return !DoorRules.BlocksClosing(transform.InverseTransformPoint(playerPosition), HingeX, side, playerClearance);
         }
