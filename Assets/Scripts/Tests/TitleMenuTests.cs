@@ -96,10 +96,23 @@ namespace LastLamp.Tests
             Button button = menu.GetComponentsInChildren<Button>(true).Single(candidate => candidate.name == "Continue");
             Assert.That(button.interactable, Is.False);
             Assert.That(button.GetComponent<DimLabelWhenOff>(), Is.Not.Null, "Its text should grey out too.");
+            Assert.That(Fields(menu).FindProperty("continueButton").objectReferenceValue, Is.EqualTo(button),
+                "The menu turns it on once there is a save.");
         }
 
         [Test]
-        public void NewGameIsPickedFirst()
+        public void ContinueLoadsTheSave()
+        {
+            TitleMenu menu = In<TitleMenu>(main).Single();
+            Button button = menu.GetComponentsInChildren<Button>(true).Single(candidate => candidate.name == "Continue");
+
+            Assert.That(button.onClick.GetPersistentEventCount(), Is.EqualTo(1));
+            Assert.That(button.onClick.GetPersistentTarget(0), Is.EqualTo(menu));
+            Assert.That(button.onClick.GetPersistentMethodName(0), Is.EqualTo(nameof(TitleMenu.Continue)));
+        }
+
+        [Test]
+        public void NewGameIsPickedWithNoSave()
         {
             TitleMenu menu = In<TitleMenu>(main).Single();
             var first = (Selectable)Fields(menu).FindProperty("firstButton").objectReferenceValue;

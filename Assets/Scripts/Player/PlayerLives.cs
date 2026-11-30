@@ -18,6 +18,8 @@ namespace LastLamp
         PlayerController player;
         Checkpoint firstCheckpoint;
         Checkpoint current;
+        // False until the player has stood on the current checkpoint: a level may start some way from its first one.
+        bool onCurrent;
         readonly HashSet<Checkpoint> reachedBefore = new HashSet<Checkpoint>();
 
         /// <summary>Raised after each catch. True means that catch used up the last life.</summary>
@@ -29,7 +31,16 @@ namespace LastLamp
         /// <summary>Raised the first time the player reaches each checkpoint, not counting the first one.</summary>
         public event Action<Checkpoint> CheckpointReached;
 
+        /// <summary>
+        /// Raised when what a saved game holds changes in play: the player comes onto a checkpoint, the level's first one
+        /// included, or is caught.
+        /// </summary>
+        public event Action Progressed;
+
         public int Lives { get; private set; }
+
+        /// <summary>The checkpoint last touched or been sent back to, or null if there has been none since the level began.</summary>
+        public Checkpoint ReachedCheckpoint => onCurrent ? current : null;
 
         void Awake()
         {
@@ -44,7 +55,21 @@ namespace LastLamp
             reachedBefore.Clear();
             firstCheckpoint = first;
             current = first;
+            onCurrent = false;
             if (first != null) reachedBefore.Add(first);
+        }
+
+        /// <summary>
+        /// Picks a saved game back up, once its level has started: its lives, and the checkpoint it was on, if it was on one.
+        /// </summary>
+        public void Restore(Checkpoint checkpoint, int savedLives)
+        {
+            Lives = Mathf.Clamp(savedLives, 1, maxLives);
+            if (checkpoint == null) return;
+
+            current = checkpoint;
+            onCurrent = true;
+            reachedBefore.Add(checkpoint);
         }
 
         /// <summary>
@@ -61,10 +86,12 @@ namespace LastLamp
             if (player.IsHidden) return;
 
             Checkpoint reached = Checkpoint.At(transform.position);
-            if (reached == null || reached == current) return;
+            if (reached == null || (reached == current && onCurrent)) return;
 
             current = reached;
+            onCurrent = true;
             if (reachedBefore.Add(reached)) CheckpointReached?.Invoke(reached);
+            Progressed?.Invoke();
         }
 
         public void Catch()
@@ -79,7 +106,10 @@ namespace LastLamp
             }
 
             SendBack();
+            // They stand on it now. After a restart from the pause menu, Update finds that out; here the save can't wait.
+            onCurrent = current != null;
             Caught?.Invoke(outOfLives);
+            Progressed?.Invoke();
         }
 
         /// <summary>The pause menu's Restart from checkpoint: back to the last checkpoint, as after a catch, but free.</summary>

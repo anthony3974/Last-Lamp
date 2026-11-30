@@ -22,6 +22,9 @@ namespace LastLamp
     /// A new level (New Game, the corridor's end, a restart) replaces every loaded level behind a fade to black, with the
     /// player on its start and fresh lives.
     ///
+    /// The game saves itself (<see cref="SaveGame"/>) as each level begins, at each checkpoint and after each catch.
+    /// Continue loads the saved level and puts the player on the saved checkpoint with the saved lives.
+    ///
     /// Areas joined into one world stream instead: standing in an <see cref="AreaLink"/> loads the area on the other
     /// side in the background, and an area the player has left unloads once they are out of every link to it. At most
     /// two are loaded at once, the one the player is in and the next.
@@ -60,6 +63,8 @@ namespace LastLamp
 
         Level area;
         string startingLevel;
+        // The saved game being continued, until the player is put back in it.
+        SaveGame resuming;
         bool switching;
 
         /// <summary>True while a new level is replacing the old one, behind the fade.</summary>
@@ -67,6 +72,9 @@ namespace LastLamp
 
         /// <summary>True while the title screen is up, or the screen is fading out of it.</summary>
         public bool OnTitle { get; private set; }
+
+        /// <summary>True if there is a saved game whose level this build can load.</summary>
+        public bool HasSave => CanContinue(SaveGame.Read());
 
         void Awake()
         {
@@ -76,8 +84,17 @@ namespace LastLamp
             hud.Fade.alpha = 1f;
         }
 
-        void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
-        void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
+        void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            lives.Progressed += OnProgressed;
+        }
+
+        void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            lives.Progressed -= OnProgressed;
+        }
 
         void OnDestroy()
         {
@@ -100,6 +117,18 @@ namespace LastLamp
 
         /// <summary>From the title screen: the first level, with fresh lives.</summary>
         public void StartNewGame() => LoadLevel(firstLevel);
+
+        /// <summary>From the title screen: back to the saved game's level, checkpoint and lives.</summary>
+        public void ContinueGame()
+        {
+            if (switching) return;
+
+            SaveGame save = SaveGame.Read();
+            if (!CanContinue(save)) return;
+
+            resuming = save;
+            LoadLevel(save.level);
+        }
 
         /// <summary>Leaves the level for the title screen, behind the fade.</summary>
         public void ShowTitle() => LoadLevel(titleScene);
@@ -139,6 +168,7 @@ namespace LastLamp
             foreach (string level in levels) yield return Load(level);
             if (area == null) StartOn(Level.In(SceneManager.GetSceneByName(startingLevel)));
             startingLevel = null;
+            resuming = null;
 
             Application.backgroundLoadingPriority = priority;
             if (area == null) Debug.LogError($"Level Loader: {levels[0]} didn't load or has no Level object, so the player has nowhere to start.");
@@ -162,9 +192,42 @@ namespace LastLamp
             area = level;
             player.StartAt(level.StartPosition, level.StartRotation);
             lives.StartLevel(level.FirstCheckpoint);
+            if (resuming != null) PutBack(resuming, level);
+            else Save();
             // No camera damping across the jump: it starts behind the player.
             followCamera.PreviousStateIsValid = false;
         }
+
+        void PutBack(SaveGame save, Level level)
+        {
+            Checkpoint checkpoint = save.atCheckpoint ? Checkpoint.Nearest(level.gameObject.scene, save.checkpoint) : null;
+            if (checkpoint != null) player.StartAt(checkpoint.Position, Quaternion.Euler(0f, save.facing, 0f));
+            lives.Restore(checkpoint, save.lives);
+        }
+
+        void OnProgressed()
+        {
+            // While a new level replaces the old one, the player isn't really anywhere yet.
+            if (!switching) Save();
+        }
+
+        // The level the player is in, or where their checkpoint is, with the lives they have. The title screen isn't saved.
+        void Save()
+        {
+            if (OnTitle || area == null) return;
+
+            Checkpoint checkpoint = lives.ReachedCheckpoint;
+            SaveGame.Write(new SaveGame
+            {
+                level = checkpoint != null ? checkpoint.gameObject.scene.name : area.SceneName,
+                atCheckpoint = checkpoint != null,
+                checkpoint = checkpoint != null ? checkpoint.Position : Vector3.zero,
+                facing = Quaternion.LookRotation(player.LookDirection).eulerAngles.y,
+                lives = lives.Lives
+            });
+        }
+
+        static bool CanContinue(SaveGame save) => save != null && Application.CanStreamedLevelBeLoaded(save.level);
 
         void Update()
         {

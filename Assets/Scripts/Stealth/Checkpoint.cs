@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace LastLamp
 {
@@ -27,6 +28,24 @@ namespace LastLamp
                 if (LevelRules.SameLevel(centre, point) && LampZone.IsInside(centre, checkpoint.radius, point)) return checkpoint;
             }
             return null;
+        }
+
+        /// <returns>The checkpoint in this scene closest to the point, or null if the scene has none.</returns>
+        public static Checkpoint Nearest(Scene scene, Vector3 point)
+        {
+            Checkpoint nearest = null;
+            float best = float.MaxValue;
+            foreach (var checkpoint in Active)
+            {
+                if (checkpoint.gameObject.scene != scene) continue;
+
+                float distance = (checkpoint.transform.position - point).sqrMagnitude;
+                if (distance >= best) continue;
+
+                best = distance;
+                nearest = checkpoint;
+            }
+            return nearest;
         }
 
         void OnDrawGizmosSelected()
