@@ -99,10 +99,10 @@ namespace LastLamp
             hips.position = Vector3.Lerp(hips.position, rest, weight);
 
             Vector3 back = Quaternion.AngleAxis(Mathf.Lerp(lean, 92f, fall), right) * Vector3.up;
-            Aim(hips, neck, back, weight);
+            LimbIK.Aim(hips, neck, back, weight);
             // The head comes up to look where it is going, and drops when it falls.
             Vector3 raised = Vector3.Slerp((forward + Vector3.up * 0.7f).normalized, (forward - Vector3.up * 0.15f).normalized, fall);
-            Aim(neck, Bone(wick, HumanBodyBones.Head), raised, weight);
+            LimbIK.Aim(neck, Bone(wick, HumanBodyBones.Head), raised, weight);
 
             Leg(wick, true, weight, fall);
             Leg(wick, false, weight, fall);
@@ -148,14 +148,17 @@ namespace LastLamp
             var level = new Vector3(toKnee.x, 0f, toKnee.z);
             float flat = Mathf.Sqrt(Mathf.Max(0f, thigh * thigh - toKnee.y * toKnee.y));
             if (level.magnitude < flat) toKnee = level.normalized * flat + Vector3.up * toKnee.y;
-            Aim(upper, lower, toKnee, weight);
+            LimbIK.Aim(upper, lower, toKnee, weight);
 
             // The shin trails behind, the burned foot held off the ground until it falls.
             float height = Mathf.Lerp(burnedFootHeight, kneeHeight, fall);
             float rise = Mathf.Clamp(height - (lower.position.y - transform.position.y), -shin * 0.9f, shin * 0.9f);
             Vector3 trail = -transform.forward * Mathf.Sqrt(shin * shin - rise * rise) + Vector3.up * rise;
             // Ahead of the rest of the body, or the foot would swing through the floor on the way down.
-            Aim(lower, foot, trail, Mathf.Sqrt(weight));
+            LimbIK.Aim(lower, foot, trail, Mathf.Sqrt(weight));
+            // Fallen, the feet stretch out behind rather than point into the floor.
+            Transform toes = wick.GetBoneTransform(left ? HumanBodyBones.LeftToes : HumanBodyBones.RightToes);
+            if (toes != null) LimbIK.Aim(foot, toes, -transform.forward, weight * fall);
         }
 
         void Arm(Animator wick, bool left, float weight, float fall, in CrawlState state)
@@ -180,10 +183,10 @@ namespace LastLamp
             // Elbows up and back, as a crawler's are, held in clear of what it passes; low once it has fallen.
             Vector3 elbowSide = transform.right * (side * Mathf.Lerp(0.3f, 0.2f, fall)) + Vector3.up * Mathf.Lerp(0.7f, 0.35f, fall)
                 - transform.forward * Mathf.Lerp(0.7f, 0.8f, fall);
-            Reach(upper, lower, hand, target, elbowSide, weight);
+            LimbIK.Reach(upper, lower, hand, target, elbowSide, weight);
 
             Transform finger = wick.GetBoneTransform(left ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal);
-            if (finger != null) Aim(hand, finger, transform.forward - Vector3.up * 0.15f, weight);
+            if (finger != null) LimbIK.Aim(hand, finger, transform.forward - Vector3.up * 0.15f, weight);
         }
 
         // The arm on the side the sound came from, unless it is burned: -1 left, 1 right, 0 with neither left to use.
@@ -204,31 +207,6 @@ namespace LastLamp
             return state.grab < 0.75f
                 ? Vector3.Lerp(resting, high, Mathf.SmoothStep(0f, 1f, state.grab / 0.5f))
                 : Vector3.Lerp(high, down, (state.grab - 0.75f) / 0.25f);
-        }
-
-        /// <summary>Bends a two-bone limb so its end reaches the target, with the middle joint towards the given side.</summary>
-        internal static void Reach(Transform upper, Transform lower, Transform end, Vector3 target, Vector3 jointSide, float weight)
-        {
-            Vector3 start = upper.position;
-            float first = Distance(upper, lower), second = Distance(lower, end);
-            target = Vector3.Lerp(end.position, target, weight);
-
-            Vector3 along = target - start;
-            float distance = Mathf.Clamp(along.magnitude, Mathf.Abs(first - second) + 0.001f, first + second - 0.001f);
-            along.Normalize();
-            Vector3 side = Vector3.ProjectOnPlane(jointSide, along).normalized;
-
-            float cos = Mathf.Clamp((first * first + distance * distance - second * second) / (2f * first * distance), -1f, 1f);
-            Vector3 joint = start + along * (first * cos) + side * (first * Mathf.Sqrt(1f - cos * cos));
-            Aim(upper, lower, joint - start, 1f);
-            Aim(lower, end, start + along * distance - lower.position, 1f);
-        }
-
-        // Turns a bone so its child lies in the direction, part of the way by the weight.
-        static void Aim(Transform bone, Transform child, Vector3 direction, float weight)
-        {
-            Quaternion turn = Quaternion.FromToRotation(child.position - bone.position, direction);
-            bone.rotation = Quaternion.Slerp(Quaternion.identity, turn, weight) * bone.rotation;
         }
 
         static Transform Bone(Animator wick, HumanBodyBones bone) => wick.GetBoneTransform(bone);

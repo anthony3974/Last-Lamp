@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace LastLamp
@@ -15,6 +16,9 @@ namespace LastLamp
     /// Feeds an enemy's movement and state to the Wick's Animator. The animation never moves the enemy: whatever drives it does.
     /// Also bends the Wick's spine forward and lowers its hips while it walks, because the walk clip is upright with nearly
     /// straight knees and the Wick is hunched. The idle and the run are hunched already.
+    /// Last, it keeps the feet on the floor: the clips are borrowed from a body with other legs and shorter feet, so on
+    /// the Wick they would sink. A foot that is too low is lifted by bending its leg, and claws that would go under are
+    /// turned up level.
     /// </summary>
     [RequireComponent(typeof(Animator))]
     public class WickAnimator : MonoBehaviour
@@ -30,9 +34,20 @@ namespace LastLamp
         // The Animator blends from the idle into the walk, then from the walk into the run, between these speeds.
         const float WalkSpeed = 1.8f;
         const float RunSpeed = 2.8f;
-        // Where each knee is told to point while the hips are lowered: ahead of the leg and a little out to its side.
-        const float KneeHintAhead = 0.6f;
-        const float KneeHintOut = 0.12f;
+        // How far above the Wick's origin a floor can be for a foot to step onto it, in metres at life size.
+        const float StepUp = 0.4f;
+
+        /// <summary>The underside of one foot, measured on the model, in each bone's own space.</summary>
+        [Serializable]
+        internal class Sole
+        {
+            [Tooltip("How high the ankle is above the underside when the foot is flat, in metres at life size.")]
+            public float ankleHeight;
+            [Tooltip("Points on the underside that move with the foot bone.")]
+            public Vector3[] foot;
+            [Tooltip("Points on the underside, to the tips of the claws, that move with the toe bone.")]
+            public Vector3[] toes;
+        }
 
         [Tooltip("Seconds for the head to start or stop looking around when a search begins or ends.")]
         [SerializeField] float lookAroundBlend = 0.5f;
@@ -43,11 +58,19 @@ namespace LastLamp
         [Tooltip("How far the hips drop at walking pace, in metres. The feet stay where the clip puts them, so the knees bend.")]
         [SerializeField] float walkDrop = 0.12f;
 
+        [Header("Feet on the floor")]
+        [Tooltip("What the feet can stand on.")]
+        [SerializeField] LayerMask ground;
+        [SerializeField] Sole leftSole;
+        [SerializeField] Sole rightSole;
+
         Animator animator;
         IWickDriver driver;
         int lookLayer;
         float lookWeight;
         float hunchWeight;
+        // How far the hips were lowered this frame, which the feet are put back up by.
+        float dropped;
 
         void Awake()
         {
@@ -71,36 +94,88 @@ namespace LastLamp
             hunchWeight = Mathf.MoveTowards(hunchWeight, hunchTarget, Time.deltaTime / hunchBlend);
         }
 
-        void LateUpdate() => Bend(hunchWeight);
-
+        // Lowers the whole body. The legs are bent to suit once it is posed, in LateUpdate.
         void OnAnimatorIK(int layerIndex)
         {
-            if (layerIndex == 0) LowerHips(walkDrop * transform.lossyScale.y * HunchFor(animator.GetFloat(Speed)));
+            if (layerIndex != 0) return;
+
+            dropped = walkDrop * transform.lossyScale.y * HunchFor(animator.GetFloat(Speed));
+            animator.bodyPosition += Vector3.down * dropped;
+        }
+
+        void LateUpdate()
+        {
+            Bend(hunchWeight);
+            Stand(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, HumanBodyBones.LeftToes, leftSole);
+            Stand(HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, HumanBodyBones.RightToes, rightSole);
+            dropped = 0f;
+        }
+
+        // Puts the foot back where the clip had it before the hips dropped, so the knee bends, and no lower than the floor.
+        void Stand(HumanBodyBones upperBone, HumanBodyBones lowerBone, HumanBodyBones footBone, HumanBodyBones toeBone, Sole sole)
+        {
+            Transform upper = animator.GetBoneTransform(upperBone), lower = animator.GetBoneTransform(lowerBone);
+            Transform foot = animator.GetBoneTransform(footBone), toes = animator.GetBoneTransform(toeBone);
+            float scale = transform.lossyScale.y;
+            float floor = FloorUnder(foot.position, StepUp * scale);
+
+            Vector3 ankle = foot.position + Vector3.up * dropped;
+            ankle.y = Mathf.Max(ankle.y, floor + sole.ankleHeight * scale);
+            MoveFoot(upper, lower, foot, ankle);
+
+            Level(foot, sole.foot, floor);
+            Level(toes, sole.toes, floor);
+
+            // Whatever turning couldn't clear, the leg does.
+            float under = floor - Mathf.Min(Lowest(foot, sole.foot), Lowest(toes, sole.toes));
+            if (under > 0f) MoveFoot(upper, lower, foot, foot.position + Vector3.up * under);
+        }
+
+        // Bends the leg to put the ankle there, keeping the foot turned as it was and the knee bent the way it was.
+        void MoveFoot(Transform upper, Transform lower, Transform foot, Vector3 ankle)
+        {
+            if ((ankle - foot.position).sqrMagnitude < 0.000001f) return;
+
+            Quaternion turned = foot.rotation;
+            Vector3 bend = lower.position - (upper.position + foot.position) * 0.5f;
+            // A straight leg has no bend to keep, so its knee goes forward.
+            LimbIK.Reach(upper, lower, foot, ankle, bend + transform.forward * (0.05f * transform.lossyScale.y));
+            foot.rotation = turned;
+        }
+
+        float FloorUnder(Vector3 point, float stepUp)
+        {
+            var from = new Vector3(point.x, transform.position.y + stepUp, point.z);
+            return Physics.Raycast(from, Vector3.down, out RaycastHit hit, stepUp * 3f, ground, QueryTriggerInteraction.Ignore)
+                ? hit.point.y
+                : transform.position.y;
+        }
+
+        static float Lowest(Transform bone, Vector3[] points)
+        {
+            float lowest = float.MaxValue;
+            foreach (Vector3 point in points) lowest = Mathf.Min(lowest, bone.TransformPoint(point).y);
+            return lowest;
         }
 
         /// <summary>
-        /// Lowers the body while the feet stay put, so the knees bend instead of the feet sinking. Each knee is told to
-        /// point forward: without that, the IK picks either side and the knees snap between them mid-stride.
+        /// Turns a bone up about its joint until none of its points is under the floor, going no further than level with
+        /// the joint.
         /// </summary>
-        internal void LowerHips(float drop)
+        internal static void Level(Transform bone, Vector3[] points, float floor)
         {
-            if (drop <= 0f) return;
-            if (animator == null) animator = GetComponent<Animator>();
-            PinFoot(AvatarIKGoal.LeftFoot, AvatarIKHint.LeftKnee, -1f);
-            PinFoot(AvatarIKGoal.RightFoot, AvatarIKHint.RightKnee, 1f);
-            animator.bodyPosition += Vector3.down * drop;
-        }
+            foreach (Vector3 point in points)
+            {
+                Vector3 arm = bone.TransformPoint(point) - bone.position;
+                float rise = Mathf.Min(floor - bone.position.y, 0f);
+                var flat = new Vector3(arm.x, 0f, arm.z);
+                if (arm.y >= rise || flat.sqrMagnitude < 0.000001f) continue;
 
-        void PinFoot(AvatarIKGoal foot, AvatarIKHint knee, float side)
-        {
-            Vector3 position = animator.GetIKPosition(foot);
-            animator.SetIKPosition(foot, position);
-            animator.SetIKPositionWeight(foot, 1f);
-
-            Vector3 middle = (animator.bodyPosition + position) * 0.5f;
-            Vector3 hint = transform.forward * KneeHintAhead + transform.right * side * KneeHintOut;
-            animator.SetIKHintPosition(knee, middle + hint * transform.lossyScale.y);
-            animator.SetIKHintPositionWeight(knee, 1f);
+                float length = arm.magnitude;
+                rise = Mathf.Max(rise, -length);
+                Vector3 raised = flat.normalized * Mathf.Sqrt(length * length - rise * rise) + Vector3.up * rise;
+                bone.rotation = Quaternion.FromToRotation(arm, raised) * bone.rotation;
+            }
         }
 
         internal static float HunchFor(float speed) =>

@@ -223,7 +223,7 @@ namespace LastLamp.Tests
                 hand.localPosition = new Vector3(2f, 0f, 0f);
 
                 var target = new Vector3(0f, -2f, 2f);
-                GiantCrawl.Reach(upper, lower, hand, target, Vector3.right, 1f);
+                LimbIK.Reach(upper, lower, hand, target, Vector3.right);
                 Assert.That(Vector3.Distance(hand.position, target), Is.LessThan(0.01f));
                 Assert.That(lower.position.x, Is.GreaterThan(0f));
                 Assert.That(Vector3.Distance(upper.position, lower.position), Is.EqualTo(2f).Within(0.001f));

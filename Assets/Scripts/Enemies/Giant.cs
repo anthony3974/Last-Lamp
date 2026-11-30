@@ -68,17 +68,10 @@ namespace LastLamp
         [Tooltip("How long it takes to fall once all four limbs are burned.")]
         [SerializeField] float fallSeconds = 1.8f;
 
-        [Header("Feet on the floor (metres)")]
-        [Tooltip("How far the idle reaches under the model's origin, which it is raised by.")]
-        [SerializeField] float idleLift = 0.09f;
-        [Tooltip("The same for the walk.")]
-        [SerializeField] float walkLift = 0.39f;
-
         [Header("Hearing")]
         [Tooltip("A sound with one of these over it was made indoors, where the giant can't follow, so it is ignored.")]
         [SerializeField] LayerMask roofs;
 
-        static readonly int Speed = Animator.StringToHash("Speed");
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
         readonly GiantBrain brain = new GiantBrain();
@@ -350,11 +343,6 @@ namespace LastLamp
 
         void LateUpdate()
         {
-            Transform model = wick.transform;
-            Vector3 local = model.localPosition;
-            local.y = Mathf.Lerp(idleLift, walkLift, wick.GetFloat(Speed) / WalkClip);
-            model.localPosition = local;
-
             body.Pose(wick, new CrawlState
             {
                 crawl = crawling,
