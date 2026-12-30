@@ -8,7 +8,7 @@ PC is the main platform. Mobile may come later.
 
 ## Current state
 
-Early prototype with four levels, the last of them still being built: its boss fight plays through to the master switch, but the ending isn't in yet. The levels are still mostly plain shapes, but the player and the monster are finished models.
+Playable from start to finish across four levels, including the giant boss fight at the end. The story ending, the cutscenes and the giant's final animations were never made: once the giant is down, the last level ends on "YOU MADE IT". The levels are still mostly plain shapes, but the player and the monster are finished models.
 
 The `Main` scene holds everything the levels share: the player, the camera, the HUD and the night's light and sky. Each level is a scene of its own that loads alongside `Main` in the background, so a level can be edited without touching the others. Areas can also be joined into one world, where the next area loads as you approach it (two at a time), so you cross with no break. The warehouse and the rowhouse beside it are joined this way.
 

@@ -5,6 +5,8 @@
 
 Unity 6000.0.85f1, Universal Render Pipeline (URP).
 
+**Status (2026-12-30, from reading the code):** playable from start to finish across four levels, including the giant boss fight, which the owner found good (2026-11-29). Never made: the story ending (43), the cutscenes (37) and the giant's final animations (42). After the giant falls, the control house opens and the level ends on "YOU MADE IT"; `Master_Switch` is scenery and can't be used. The owner has wrapped the project up and may come back to it, so ask before starting anything below.
+
 ## NEXT UP (in order)
 
 Completed and verified tasks (1–5, 7–15, 17–35, 38–41, 44, H1–H5, M1–M2) have been removed. Task 16 (an intro cutscene for `Warehouse_01`) was dropped on 2026-11-11, because the highlighted stairs already make the way through readable. Full history is in `git log -p PLAN.md`.
@@ -14,7 +16,7 @@ Unity locks the project while the editor is open, so change Project Settings thr
 ### Next (owner approved, 2026-11-26)
 The one-off tools that built the title screen (task 34) and level 4 (38–41 and 44) were removed on 2026-11-29 and are kept in git history.
 
-- [ ] **42. The giant.** Its own look and animations, including the walk, search, crawl and fall. *Check: it reads as a giant Wick, and each burn visibly changes how it moves.*
+- [ ] **42. The giant's final look and animations.** The giant and its fight are built and work (tasks 40 and 41); this is only polish: its own look and animations, including the walk, search, crawl and fall. *Check: it reads as a giant Wick, and each burn visibly changes how it moves.*
   - Where it starts: it is a Wick 6 times life size with the Wick's animations at 0.41 speed (`Giant`, `GiantBrain`, `GiantPaths`). The crawl, the dragging burned arm, the grab from the ground and the fall are stand-ins posed by script (`GiantCrawl`). Known: turning round at tower D while crawling, its left arm passes through the nearby transformer for about a second.
 - [ ] **43. The ending.** The daughter, the master switch, the notes and the closing cutscene. The cutscene rules in task 37 apply. *Check: throwing the switch after the giant falls plays the ending.*
 - [x] **36. Write the story (owner, with Claude helping; awaiting owner check).** The foundation plays well, but there's no reason to be in the dark, so it isn't fun yet. Settle who the man is, why he's here, what the Wick are, what the last lamp means, and how it ends. *Check: a one-page story is written under Decisions, with a list of where each beat shows up in the corridor, warehouse, rowhouse and the fourth level.*
